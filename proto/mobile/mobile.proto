@@ -125,6 +125,9 @@ service SessionManager {
     rpc CreateOneSOCKS5 (SOCKS5Config) returns (SOCKS5Config) {}
     rpc DeleteOneSOCKS5 (SOCKS5Config) returns (google.protobuf.Empty) {}
     rpc GetOneSOCKS5 (SOCKS5Config) returns (SOCKS5Config) {}
+    // rpc GetOneSOCKS5PortByRunId (google.protobuf.StringValue) returns (google.protobuf.Int64Value) {}
+    // HttpProxy
+    rpc GetOneHttpProxyPortByRunId (google.protobuf.StringValue) returns (google.protobuf.Int64Value) {}
     //:TODO  获取所有的设备列表
     // mDNS刷新列表
     rpc RefreshmDNSProxyList (SessionConfig) returns (google.protobuf.Empty) {}
