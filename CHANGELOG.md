@@ -1,3 +1,7 @@
+## [1.1.9+1]
+
+* Add GetOneHttpProxyPortByRunId
+
 ## [1.1.8+2]
 
 * Add CreateTcpProxyList
