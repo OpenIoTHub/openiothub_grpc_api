@@ -1082,16 +1082,14 @@ const file_proto_mobile_mobile_proto_rawDesc = "" +
 	"KCPApiPort\x12\x1e\n" +
 	"\n" +
 	"Permission\x18\t \x03(\tR\n" +
-	"Permission2\xd9\x06\n" +
+	"Permission2\x83\x06\n" +
 	"\x0eSessionManager\x12:\n" +
 	"\x10CreateOneSession\x12\x11.pb.SessionConfig\x1a\x11.pb.SessionConfig\"\x00\x12?\n" +
 	"\x10DeleteOneSession\x12\x11.pb.SessionConfig\x1a\x16.google.protobuf.Empty\"\x00\x127\n" +
 	"\rGetOneSession\x12\x11.pb.SessionConfig\x1a\x11.pb.SessionConfig\"\x00\x12:\n" +
 	"\rGetAllSession\x12\x16.google.protobuf.Empty\x1a\x0f.pb.SessionList\"\x00\x12F\n" +
-	"\x1cUpdateSessionNameDescription\x12\x11.pb.SessionConfig\x1a\x11.pb.SessionConfig\"\x00\x127\n" +
-	"\x0fCreateOneSOCKS5\x12\x10.pb.SOCKS5Config\x1a\x10.pb.SOCKS5Config\"\x00\x12=\n" +
-	"\x0fDeleteOneSOCKS5\x12\x10.pb.SOCKS5Config\x1a\x16.google.protobuf.Empty\"\x00\x124\n" +
-	"\fGetOneSOCKS5\x12\x10.pb.SOCKS5Config\x1a\x10.pb.SOCKS5Config\"\x00\x12Y\n" +
+	"\x1cUpdateSessionNameDescription\x12\x11.pb.SessionConfig\x1a\x11.pb.SessionConfig\"\x00\x12V\n" +
+	"\x17GetOneSOCKS5PortByRunId\x12\x1c.google.protobuf.StringValue\x1a\x1b.google.protobuf.Int64Value\"\x00\x12Y\n" +
 	"\x1aGetOneHttpProxyPortByRunId\x12\x1c.google.protobuf.StringValue\x1a\x1b.google.protobuf.Int64Value\"\x00\x12C\n" +
 	"\x14RefreshmDNSProxyList\x12\x11.pb.SessionConfig\x1a\x16.google.protobuf.Empty\"\x00\x12<\n" +
 	"\x12CreateTcpProxyList\x12\f.pb.PortList\x1a\x16.google.protobuf.Empty\"\x00\x12.\n" +
@@ -1180,81 +1178,77 @@ var file_proto_mobile_mobile_proto_depIdxs = []int32{
 	5,  // 10: pb.SessionManager.GetOneSession:input_type -> pb.SessionConfig
 	15, // 11: pb.SessionManager.GetAllSession:input_type -> google.protobuf.Empty
 	5,  // 12: pb.SessionManager.UpdateSessionNameDescription:input_type -> pb.SessionConfig
-	10, // 13: pb.SessionManager.CreateOneSOCKS5:input_type -> pb.SOCKS5Config
-	10, // 14: pb.SessionManager.DeleteOneSOCKS5:input_type -> pb.SOCKS5Config
-	10, // 15: pb.SessionManager.GetOneSOCKS5:input_type -> pb.SOCKS5Config
-	16, // 16: pb.SessionManager.GetOneHttpProxyPortByRunId:input_type -> google.protobuf.StringValue
-	5,  // 17: pb.SessionManager.RefreshmDNSProxyList:input_type -> pb.SessionConfig
-	9,  // 18: pb.SessionManager.CreateTcpProxyList:input_type -> pb.PortList
-	5,  // 19: pb.SessionManager.GetAllTCP:input_type -> pb.SessionConfig
-	5,  // 20: pb.SessionManager.DeleteRemoteGatewayConfig:input_type -> pb.SessionConfig
-	3,  // 21: pb.CommonDeviceManager.AddDevice:input_type -> pb.Device
-	3,  // 22: pb.CommonDeviceManager.DelDevice:input_type -> pb.Device
-	15, // 23: pb.CommonDeviceManager.GetAllDevice:input_type -> google.protobuf.Empty
-	3,  // 24: pb.CommonDeviceManager.SetDeviceMac:input_type -> pb.Device
-	3,  // 25: pb.CommonDeviceManager.WakeOnLAN:input_type -> pb.Device
-	8,  // 26: pb.CommonDeviceManager.CreateOneTCP:input_type -> pb.PortConfig
-	8,  // 27: pb.CommonDeviceManager.DeleteOneTCP:input_type -> pb.PortConfig
-	8,  // 28: pb.CommonDeviceManager.GetOneTCP:input_type -> pb.PortConfig
-	3,  // 29: pb.CommonDeviceManager.GetAllTCP:input_type -> pb.Device
-	8,  // 30: pb.CommonDeviceManager.CreateOneUDP:input_type -> pb.PortConfig
-	8,  // 31: pb.CommonDeviceManager.DeleteOneUDP:input_type -> pb.PortConfig
-	8,  // 32: pb.CommonDeviceManager.GetOneUDP:input_type -> pb.PortConfig
-	3,  // 33: pb.CommonDeviceManager.GetAllUDP:input_type -> pb.Device
-	8,  // 34: pb.CommonDeviceManager.CreateOneFTP:input_type -> pb.PortConfig
-	8,  // 35: pb.CommonDeviceManager.DeleteOneFTP:input_type -> pb.PortConfig
-	8,  // 36: pb.CommonDeviceManager.GetOneFTP:input_type -> pb.PortConfig
-	3,  // 37: pb.CommonDeviceManager.GetAllFTP:input_type -> pb.Device
-	15, // 38: pb.Utils.Ping:input_type -> google.protobuf.Empty
-	1,  // 39: pb.Utils.SyncConfigWithToken:input_type -> pb.IoTManagerServerAndToken
-	16, // 40: pb.Utils.SyncConfigWithJsonConfig:input_type -> google.protobuf.StringValue
-	15, // 41: pb.Utils.GetAllConfig:input_type -> google.protobuf.Empty
-	16, // 42: pb.Utils.LoadAllConfig:input_type -> google.protobuf.StringValue
-	15, // 43: pb.Utils.GetAllmDNSServiceList:input_type -> google.protobuf.Empty
-	16, // 44: pb.Utils.GetmDNSServiceListByType:input_type -> google.protobuf.StringValue
-	16, // 45: pb.Utils.ConvertOctonaryUtf8:input_type -> google.protobuf.StringValue
-	16, // 46: pb.Utils.GetTokenModel:input_type -> google.protobuf.StringValue
-	5,  // 47: pb.SessionManager.CreateOneSession:output_type -> pb.SessionConfig
-	15, // 48: pb.SessionManager.DeleteOneSession:output_type -> google.protobuf.Empty
-	5,  // 49: pb.SessionManager.GetOneSession:output_type -> pb.SessionConfig
-	6,  // 50: pb.SessionManager.GetAllSession:output_type -> pb.SessionList
-	5,  // 51: pb.SessionManager.UpdateSessionNameDescription:output_type -> pb.SessionConfig
-	10, // 52: pb.SessionManager.CreateOneSOCKS5:output_type -> pb.SOCKS5Config
-	15, // 53: pb.SessionManager.DeleteOneSOCKS5:output_type -> google.protobuf.Empty
-	10, // 54: pb.SessionManager.GetOneSOCKS5:output_type -> pb.SOCKS5Config
-	17, // 55: pb.SessionManager.GetOneHttpProxyPortByRunId:output_type -> google.protobuf.Int64Value
-	15, // 56: pb.SessionManager.RefreshmDNSProxyList:output_type -> google.protobuf.Empty
-	15, // 57: pb.SessionManager.CreateTcpProxyList:output_type -> google.protobuf.Empty
-	9,  // 58: pb.SessionManager.GetAllTCP:output_type -> pb.PortList
-	0,  // 59: pb.SessionManager.DeleteRemoteGatewayConfig:output_type -> pb.OpenIoTHubOperationResponse
-	15, // 60: pb.CommonDeviceManager.AddDevice:output_type -> google.protobuf.Empty
-	15, // 61: pb.CommonDeviceManager.DelDevice:output_type -> google.protobuf.Empty
-	4,  // 62: pb.CommonDeviceManager.GetAllDevice:output_type -> pb.DeviceList
-	15, // 63: pb.CommonDeviceManager.SetDeviceMac:output_type -> google.protobuf.Empty
-	15, // 64: pb.CommonDeviceManager.WakeOnLAN:output_type -> google.protobuf.Empty
-	8,  // 65: pb.CommonDeviceManager.CreateOneTCP:output_type -> pb.PortConfig
-	15, // 66: pb.CommonDeviceManager.DeleteOneTCP:output_type -> google.protobuf.Empty
-	8,  // 67: pb.CommonDeviceManager.GetOneTCP:output_type -> pb.PortConfig
-	9,  // 68: pb.CommonDeviceManager.GetAllTCP:output_type -> pb.PortList
-	8,  // 69: pb.CommonDeviceManager.CreateOneUDP:output_type -> pb.PortConfig
-	15, // 70: pb.CommonDeviceManager.DeleteOneUDP:output_type -> google.protobuf.Empty
-	8,  // 71: pb.CommonDeviceManager.GetOneUDP:output_type -> pb.PortConfig
-	9,  // 72: pb.CommonDeviceManager.GetAllUDP:output_type -> pb.PortList
-	8,  // 73: pb.CommonDeviceManager.CreateOneFTP:output_type -> pb.PortConfig
-	15, // 74: pb.CommonDeviceManager.DeleteOneFTP:output_type -> google.protobuf.Empty
-	8,  // 75: pb.CommonDeviceManager.GetOneFTP:output_type -> pb.PortConfig
-	9,  // 76: pb.CommonDeviceManager.GetAllFTP:output_type -> pb.PortList
-	15, // 77: pb.Utils.Ping:output_type -> google.protobuf.Empty
-	0,  // 78: pb.Utils.SyncConfigWithToken:output_type -> pb.OpenIoTHubOperationResponse
-	0,  // 79: pb.Utils.SyncConfigWithJsonConfig:output_type -> pb.OpenIoTHubOperationResponse
-	16, // 80: pb.Utils.GetAllConfig:output_type -> google.protobuf.StringValue
-	15, // 81: pb.Utils.LoadAllConfig:output_type -> google.protobuf.Empty
-	12, // 82: pb.Utils.GetAllmDNSServiceList:output_type -> pb.MDNSServiceList
-	12, // 83: pb.Utils.GetmDNSServiceListByType:output_type -> pb.MDNSServiceList
-	16, // 84: pb.Utils.ConvertOctonaryUtf8:output_type -> google.protobuf.StringValue
-	13, // 85: pb.Utils.GetTokenModel:output_type -> pb.TokenModel
-	47, // [47:86] is the sub-list for method output_type
-	8,  // [8:47] is the sub-list for method input_type
+	16, // 13: pb.SessionManager.GetOneSOCKS5PortByRunId:input_type -> google.protobuf.StringValue
+	16, // 14: pb.SessionManager.GetOneHttpProxyPortByRunId:input_type -> google.protobuf.StringValue
+	5,  // 15: pb.SessionManager.RefreshmDNSProxyList:input_type -> pb.SessionConfig
+	9,  // 16: pb.SessionManager.CreateTcpProxyList:input_type -> pb.PortList
+	5,  // 17: pb.SessionManager.GetAllTCP:input_type -> pb.SessionConfig
+	5,  // 18: pb.SessionManager.DeleteRemoteGatewayConfig:input_type -> pb.SessionConfig
+	3,  // 19: pb.CommonDeviceManager.AddDevice:input_type -> pb.Device
+	3,  // 20: pb.CommonDeviceManager.DelDevice:input_type -> pb.Device
+	15, // 21: pb.CommonDeviceManager.GetAllDevice:input_type -> google.protobuf.Empty
+	3,  // 22: pb.CommonDeviceManager.SetDeviceMac:input_type -> pb.Device
+	3,  // 23: pb.CommonDeviceManager.WakeOnLAN:input_type -> pb.Device
+	8,  // 24: pb.CommonDeviceManager.CreateOneTCP:input_type -> pb.PortConfig
+	8,  // 25: pb.CommonDeviceManager.DeleteOneTCP:input_type -> pb.PortConfig
+	8,  // 26: pb.CommonDeviceManager.GetOneTCP:input_type -> pb.PortConfig
+	3,  // 27: pb.CommonDeviceManager.GetAllTCP:input_type -> pb.Device
+	8,  // 28: pb.CommonDeviceManager.CreateOneUDP:input_type -> pb.PortConfig
+	8,  // 29: pb.CommonDeviceManager.DeleteOneUDP:input_type -> pb.PortConfig
+	8,  // 30: pb.CommonDeviceManager.GetOneUDP:input_type -> pb.PortConfig
+	3,  // 31: pb.CommonDeviceManager.GetAllUDP:input_type -> pb.Device
+	8,  // 32: pb.CommonDeviceManager.CreateOneFTP:input_type -> pb.PortConfig
+	8,  // 33: pb.CommonDeviceManager.DeleteOneFTP:input_type -> pb.PortConfig
+	8,  // 34: pb.CommonDeviceManager.GetOneFTP:input_type -> pb.PortConfig
+	3,  // 35: pb.CommonDeviceManager.GetAllFTP:input_type -> pb.Device
+	15, // 36: pb.Utils.Ping:input_type -> google.protobuf.Empty
+	1,  // 37: pb.Utils.SyncConfigWithToken:input_type -> pb.IoTManagerServerAndToken
+	16, // 38: pb.Utils.SyncConfigWithJsonConfig:input_type -> google.protobuf.StringValue
+	15, // 39: pb.Utils.GetAllConfig:input_type -> google.protobuf.Empty
+	16, // 40: pb.Utils.LoadAllConfig:input_type -> google.protobuf.StringValue
+	15, // 41: pb.Utils.GetAllmDNSServiceList:input_type -> google.protobuf.Empty
+	16, // 42: pb.Utils.GetmDNSServiceListByType:input_type -> google.protobuf.StringValue
+	16, // 43: pb.Utils.ConvertOctonaryUtf8:input_type -> google.protobuf.StringValue
+	16, // 44: pb.Utils.GetTokenModel:input_type -> google.protobuf.StringValue
+	5,  // 45: pb.SessionManager.CreateOneSession:output_type -> pb.SessionConfig
+	15, // 46: pb.SessionManager.DeleteOneSession:output_type -> google.protobuf.Empty
+	5,  // 47: pb.SessionManager.GetOneSession:output_type -> pb.SessionConfig
+	6,  // 48: pb.SessionManager.GetAllSession:output_type -> pb.SessionList
+	5,  // 49: pb.SessionManager.UpdateSessionNameDescription:output_type -> pb.SessionConfig
+	17, // 50: pb.SessionManager.GetOneSOCKS5PortByRunId:output_type -> google.protobuf.Int64Value
+	17, // 51: pb.SessionManager.GetOneHttpProxyPortByRunId:output_type -> google.protobuf.Int64Value
+	15, // 52: pb.SessionManager.RefreshmDNSProxyList:output_type -> google.protobuf.Empty
+	15, // 53: pb.SessionManager.CreateTcpProxyList:output_type -> google.protobuf.Empty
+	9,  // 54: pb.SessionManager.GetAllTCP:output_type -> pb.PortList
+	0,  // 55: pb.SessionManager.DeleteRemoteGatewayConfig:output_type -> pb.OpenIoTHubOperationResponse
+	15, // 56: pb.CommonDeviceManager.AddDevice:output_type -> google.protobuf.Empty
+	15, // 57: pb.CommonDeviceManager.DelDevice:output_type -> google.protobuf.Empty
+	4,  // 58: pb.CommonDeviceManager.GetAllDevice:output_type -> pb.DeviceList
+	15, // 59: pb.CommonDeviceManager.SetDeviceMac:output_type -> google.protobuf.Empty
+	15, // 60: pb.CommonDeviceManager.WakeOnLAN:output_type -> google.protobuf.Empty
+	8,  // 61: pb.CommonDeviceManager.CreateOneTCP:output_type -> pb.PortConfig
+	15, // 62: pb.CommonDeviceManager.DeleteOneTCP:output_type -> google.protobuf.Empty
+	8,  // 63: pb.CommonDeviceManager.GetOneTCP:output_type -> pb.PortConfig
+	9,  // 64: pb.CommonDeviceManager.GetAllTCP:output_type -> pb.PortList
+	8,  // 65: pb.CommonDeviceManager.CreateOneUDP:output_type -> pb.PortConfig
+	15, // 66: pb.CommonDeviceManager.DeleteOneUDP:output_type -> google.protobuf.Empty
+	8,  // 67: pb.CommonDeviceManager.GetOneUDP:output_type -> pb.PortConfig
+	9,  // 68: pb.CommonDeviceManager.GetAllUDP:output_type -> pb.PortList
+	8,  // 69: pb.CommonDeviceManager.CreateOneFTP:output_type -> pb.PortConfig
+	15, // 70: pb.CommonDeviceManager.DeleteOneFTP:output_type -> google.protobuf.Empty
+	8,  // 71: pb.CommonDeviceManager.GetOneFTP:output_type -> pb.PortConfig
+	9,  // 72: pb.CommonDeviceManager.GetAllFTP:output_type -> pb.PortList
+	15, // 73: pb.Utils.Ping:output_type -> google.protobuf.Empty
+	0,  // 74: pb.Utils.SyncConfigWithToken:output_type -> pb.OpenIoTHubOperationResponse
+	0,  // 75: pb.Utils.SyncConfigWithJsonConfig:output_type -> pb.OpenIoTHubOperationResponse
+	16, // 76: pb.Utils.GetAllConfig:output_type -> google.protobuf.StringValue
+	15, // 77: pb.Utils.LoadAllConfig:output_type -> google.protobuf.Empty
+	12, // 78: pb.Utils.GetAllmDNSServiceList:output_type -> pb.MDNSServiceList
+	12, // 79: pb.Utils.GetmDNSServiceListByType:output_type -> pb.MDNSServiceList
+	16, // 80: pb.Utils.ConvertOctonaryUtf8:output_type -> google.protobuf.StringValue
+	13, // 81: pb.Utils.GetTokenModel:output_type -> pb.TokenModel
+	45, // [45:82] is the sub-list for method output_type
+	8,  // [8:45] is the sub-list for method input_type
 	8,  // [8:8] is the sub-list for extension type_name
 	8,  // [8:8] is the sub-list for extension extendee
 	0,  // [0:8] is the sub-list for field type_name

@@ -26,9 +26,7 @@ const (
 	SessionManager_GetOneSession_FullMethodName                = "/pb.SessionManager/GetOneSession"
 	SessionManager_GetAllSession_FullMethodName                = "/pb.SessionManager/GetAllSession"
 	SessionManager_UpdateSessionNameDescription_FullMethodName = "/pb.SessionManager/UpdateSessionNameDescription"
-	SessionManager_CreateOneSOCKS5_FullMethodName              = "/pb.SessionManager/CreateOneSOCKS5"
-	SessionManager_DeleteOneSOCKS5_FullMethodName              = "/pb.SessionManager/DeleteOneSOCKS5"
-	SessionManager_GetOneSOCKS5_FullMethodName                 = "/pb.SessionManager/GetOneSOCKS5"
+	SessionManager_GetOneSOCKS5PortByRunId_FullMethodName      = "/pb.SessionManager/GetOneSOCKS5PortByRunId"
 	SessionManager_GetOneHttpProxyPortByRunId_FullMethodName   = "/pb.SessionManager/GetOneHttpProxyPortByRunId"
 	SessionManager_RefreshmDNSProxyList_FullMethodName         = "/pb.SessionManager/RefreshmDNSProxyList"
 	SessionManager_CreateTcpProxyList_FullMethodName           = "/pb.SessionManager/CreateTcpProxyList"
@@ -49,10 +47,11 @@ type SessionManagerClient interface {
 	GetAllSession(ctx context.Context, in *emptypb.Empty, opts ...grpc.CallOption) (*SessionList, error)
 	UpdateSessionNameDescription(ctx context.Context, in *SessionConfig, opts ...grpc.CallOption) (*SessionConfig, error)
 	// Socks5
-	CreateOneSOCKS5(ctx context.Context, in *SOCKS5Config, opts ...grpc.CallOption) (*SOCKS5Config, error)
-	DeleteOneSOCKS5(ctx context.Context, in *SOCKS5Config, opts ...grpc.CallOption) (*emptypb.Empty, error)
-	GetOneSOCKS5(ctx context.Context, in *SOCKS5Config, opts ...grpc.CallOption) (*SOCKS5Config, error)
-	// rpc GetOneSOCKS5PortByRunId (google.protobuf.StringValue) returns (google.protobuf.Int64Value) {}
+	//
+	//	rpc CreateOneSOCKS5 (SOCKS5Config) returns (SOCKS5Config) {}
+	//	rpc DeleteOneSOCKS5 (SOCKS5Config) returns (google.protobuf.Empty) {}
+	//	rpc GetOneSOCKS5 (SOCKS5Config) returns (SOCKS5Config) {}
+	GetOneSOCKS5PortByRunId(ctx context.Context, in *wrapperspb.StringValue, opts ...grpc.CallOption) (*wrapperspb.Int64Value, error)
 	// HttpProxy
 	GetOneHttpProxyPortByRunId(ctx context.Context, in *wrapperspb.StringValue, opts ...grpc.CallOption) (*wrapperspb.Int64Value, error)
 	// :TODO  获取所有的设备列表
@@ -124,30 +123,10 @@ func (c *sessionManagerClient) UpdateSessionNameDescription(ctx context.Context,
 	return out, nil
 }
 
-func (c *sessionManagerClient) CreateOneSOCKS5(ctx context.Context, in *SOCKS5Config, opts ...grpc.CallOption) (*SOCKS5Config, error) {
+func (c *sessionManagerClient) GetOneSOCKS5PortByRunId(ctx context.Context, in *wrapperspb.StringValue, opts ...grpc.CallOption) (*wrapperspb.Int64Value, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(SOCKS5Config)
-	err := c.cc.Invoke(ctx, SessionManager_CreateOneSOCKS5_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *sessionManagerClient) DeleteOneSOCKS5(ctx context.Context, in *SOCKS5Config, opts ...grpc.CallOption) (*emptypb.Empty, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(emptypb.Empty)
-	err := c.cc.Invoke(ctx, SessionManager_DeleteOneSOCKS5_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *sessionManagerClient) GetOneSOCKS5(ctx context.Context, in *SOCKS5Config, opts ...grpc.CallOption) (*SOCKS5Config, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(SOCKS5Config)
-	err := c.cc.Invoke(ctx, SessionManager_GetOneSOCKS5_FullMethodName, in, out, cOpts...)
+	out := new(wrapperspb.Int64Value)
+	err := c.cc.Invoke(ctx, SessionManager_GetOneSOCKS5PortByRunId_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}
@@ -217,10 +196,11 @@ type SessionManagerServer interface {
 	GetAllSession(context.Context, *emptypb.Empty) (*SessionList, error)
 	UpdateSessionNameDescription(context.Context, *SessionConfig) (*SessionConfig, error)
 	// Socks5
-	CreateOneSOCKS5(context.Context, *SOCKS5Config) (*SOCKS5Config, error)
-	DeleteOneSOCKS5(context.Context, *SOCKS5Config) (*emptypb.Empty, error)
-	GetOneSOCKS5(context.Context, *SOCKS5Config) (*SOCKS5Config, error)
-	// rpc GetOneSOCKS5PortByRunId (google.protobuf.StringValue) returns (google.protobuf.Int64Value) {}
+	//
+	//	rpc CreateOneSOCKS5 (SOCKS5Config) returns (SOCKS5Config) {}
+	//	rpc DeleteOneSOCKS5 (SOCKS5Config) returns (google.protobuf.Empty) {}
+	//	rpc GetOneSOCKS5 (SOCKS5Config) returns (SOCKS5Config) {}
+	GetOneSOCKS5PortByRunId(context.Context, *wrapperspb.StringValue) (*wrapperspb.Int64Value, error)
 	// HttpProxy
 	GetOneHttpProxyPortByRunId(context.Context, *wrapperspb.StringValue) (*wrapperspb.Int64Value, error)
 	// :TODO  获取所有的设备列表
@@ -257,14 +237,8 @@ func (UnimplementedSessionManagerServer) GetAllSession(context.Context, *emptypb
 func (UnimplementedSessionManagerServer) UpdateSessionNameDescription(context.Context, *SessionConfig) (*SessionConfig, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method UpdateSessionNameDescription not implemented")
 }
-func (UnimplementedSessionManagerServer) CreateOneSOCKS5(context.Context, *SOCKS5Config) (*SOCKS5Config, error) {
-	return nil, status.Errorf(codes.Unimplemented, "method CreateOneSOCKS5 not implemented")
-}
-func (UnimplementedSessionManagerServer) DeleteOneSOCKS5(context.Context, *SOCKS5Config) (*emptypb.Empty, error) {
-	return nil, status.Errorf(codes.Unimplemented, "method DeleteOneSOCKS5 not implemented")
-}
-func (UnimplementedSessionManagerServer) GetOneSOCKS5(context.Context, *SOCKS5Config) (*SOCKS5Config, error) {
-	return nil, status.Errorf(codes.Unimplemented, "method GetOneSOCKS5 not implemented")
+func (UnimplementedSessionManagerServer) GetOneSOCKS5PortByRunId(context.Context, *wrapperspb.StringValue) (*wrapperspb.Int64Value, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method GetOneSOCKS5PortByRunId not implemented")
 }
 func (UnimplementedSessionManagerServer) GetOneHttpProxyPortByRunId(context.Context, *wrapperspb.StringValue) (*wrapperspb.Int64Value, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method GetOneHttpProxyPortByRunId not implemented")
@@ -392,56 +366,20 @@ func _SessionManager_UpdateSessionNameDescription_Handler(srv interface{}, ctx c
 	return interceptor(ctx, in, info, handler)
 }
 
-func _SessionManager_CreateOneSOCKS5_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(SOCKS5Config)
+func _SessionManager_GetOneSOCKS5PortByRunId_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(wrapperspb.StringValue)
 	if err := dec(in); err != nil {
 		return nil, err
 	}
 	if interceptor == nil {
-		return srv.(SessionManagerServer).CreateOneSOCKS5(ctx, in)
+		return srv.(SessionManagerServer).GetOneSOCKS5PortByRunId(ctx, in)
 	}
 	info := &grpc.UnaryServerInfo{
 		Server:     srv,
-		FullMethod: SessionManager_CreateOneSOCKS5_FullMethodName,
+		FullMethod: SessionManager_GetOneSOCKS5PortByRunId_FullMethodName,
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(SessionManagerServer).CreateOneSOCKS5(ctx, req.(*SOCKS5Config))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _SessionManager_DeleteOneSOCKS5_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(SOCKS5Config)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(SessionManagerServer).DeleteOneSOCKS5(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: SessionManager_DeleteOneSOCKS5_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(SessionManagerServer).DeleteOneSOCKS5(ctx, req.(*SOCKS5Config))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _SessionManager_GetOneSOCKS5_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(SOCKS5Config)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(SessionManagerServer).GetOneSOCKS5(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: SessionManager_GetOneSOCKS5_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(SessionManagerServer).GetOneSOCKS5(ctx, req.(*SOCKS5Config))
+		return srv.(SessionManagerServer).GetOneSOCKS5PortByRunId(ctx, req.(*wrapperspb.StringValue))
 	}
 	return interceptor(ctx, in, info, handler)
 }
@@ -564,16 +502,8 @@ var SessionManager_ServiceDesc = grpc.ServiceDesc{
 			Handler:    _SessionManager_UpdateSessionNameDescription_Handler,
 		},
 		{
-			MethodName: "CreateOneSOCKS5",
-			Handler:    _SessionManager_CreateOneSOCKS5_Handler,
-		},
-		{
-			MethodName: "DeleteOneSOCKS5",
-			Handler:    _SessionManager_DeleteOneSOCKS5_Handler,
-		},
-		{
-			MethodName: "GetOneSOCKS5",
-			Handler:    _SessionManager_GetOneSOCKS5_Handler,
+			MethodName: "GetOneSOCKS5PortByRunId",
+			Handler:    _SessionManager_GetOneSOCKS5PortByRunId_Handler,
 		},
 		{
 			MethodName: "GetOneHttpProxyPortByRunId",

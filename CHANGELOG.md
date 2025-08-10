@@ -1,3 +1,7 @@
+## [1.2.4]
+
+* remove some func
+
 ## [1.1.9+1]
 
 * Add GetOneHttpProxyPortByRunId

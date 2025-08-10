@@ -122,10 +122,10 @@ service SessionManager {
 
     rpc UpdateSessionNameDescription (SessionConfig) returns (SessionConfig) {}
     // Socks5
-    rpc CreateOneSOCKS5 (SOCKS5Config) returns (SOCKS5Config) {}
-    rpc DeleteOneSOCKS5 (SOCKS5Config) returns (google.protobuf.Empty) {}
-    rpc GetOneSOCKS5 (SOCKS5Config) returns (SOCKS5Config) {}
-    // rpc GetOneSOCKS5PortByRunId (google.protobuf.StringValue) returns (google.protobuf.Int64Value) {}
+//    rpc CreateOneSOCKS5 (SOCKS5Config) returns (SOCKS5Config) {}
+//    rpc DeleteOneSOCKS5 (SOCKS5Config) returns (google.protobuf.Empty) {}
+//    rpc GetOneSOCKS5 (SOCKS5Config) returns (SOCKS5Config) {}
+    rpc GetOneSOCKS5PortByRunId (google.protobuf.StringValue) returns (google.protobuf.Int64Value) {}
     // HttpProxy
     rpc GetOneHttpProxyPortByRunId (google.protobuf.StringValue) returns (google.protobuf.Int64Value) {}
     //:TODO  获取所有的设备列表

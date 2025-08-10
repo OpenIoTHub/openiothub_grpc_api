@@ -43,18 +43,10 @@ class SessionManagerClient extends $grpc.Client {
       '/pb.SessionManager/UpdateSessionNameDescription',
       ($0.SessionConfig value) => value.writeToBuffer(),
       ($core.List<$core.int> value) => $0.SessionConfig.fromBuffer(value));
-  static final _$createOneSOCKS5 = $grpc.ClientMethod<$0.SOCKS5Config, $0.SOCKS5Config>(
-      '/pb.SessionManager/CreateOneSOCKS5',
-      ($0.SOCKS5Config value) => value.writeToBuffer(),
-      ($core.List<$core.int> value) => $0.SOCKS5Config.fromBuffer(value));
-  static final _$deleteOneSOCKS5 = $grpc.ClientMethod<$0.SOCKS5Config, $1.Empty>(
-      '/pb.SessionManager/DeleteOneSOCKS5',
-      ($0.SOCKS5Config value) => value.writeToBuffer(),
-      ($core.List<$core.int> value) => $1.Empty.fromBuffer(value));
-  static final _$getOneSOCKS5 = $grpc.ClientMethod<$0.SOCKS5Config, $0.SOCKS5Config>(
-      '/pb.SessionManager/GetOneSOCKS5',
-      ($0.SOCKS5Config value) => value.writeToBuffer(),
-      ($core.List<$core.int> value) => $0.SOCKS5Config.fromBuffer(value));
+  static final _$getOneSOCKS5PortByRunId = $grpc.ClientMethod<$2.StringValue, $2.Int64Value>(
+      '/pb.SessionManager/GetOneSOCKS5PortByRunId',
+      ($2.StringValue value) => value.writeToBuffer(),
+      ($core.List<$core.int> value) => $2.Int64Value.fromBuffer(value));
   static final _$getOneHttpProxyPortByRunId = $grpc.ClientMethod<$2.StringValue, $2.Int64Value>(
       '/pb.SessionManager/GetOneHttpProxyPortByRunId',
       ($2.StringValue value) => value.writeToBuffer(),
@@ -102,16 +94,8 @@ class SessionManagerClient extends $grpc.Client {
     return $createUnaryCall(_$updateSessionNameDescription, request, options: options);
   }
 
-  $grpc.ResponseFuture<$0.SOCKS5Config> createOneSOCKS5($0.SOCKS5Config request, {$grpc.CallOptions? options}) {
-    return $createUnaryCall(_$createOneSOCKS5, request, options: options);
-  }
-
-  $grpc.ResponseFuture<$1.Empty> deleteOneSOCKS5($0.SOCKS5Config request, {$grpc.CallOptions? options}) {
-    return $createUnaryCall(_$deleteOneSOCKS5, request, options: options);
-  }
-
-  $grpc.ResponseFuture<$0.SOCKS5Config> getOneSOCKS5($0.SOCKS5Config request, {$grpc.CallOptions? options}) {
-    return $createUnaryCall(_$getOneSOCKS5, request, options: options);
+  $grpc.ResponseFuture<$2.Int64Value> getOneSOCKS5PortByRunId($2.StringValue request, {$grpc.CallOptions? options}) {
+    return $createUnaryCall(_$getOneSOCKS5PortByRunId, request, options: options);
   }
 
   $grpc.ResponseFuture<$2.Int64Value> getOneHttpProxyPortByRunId($2.StringValue request, {$grpc.CallOptions? options}) {
@@ -175,27 +159,13 @@ abstract class SessionManagerServiceBase extends $grpc.Service {
         false,
         ($core.List<$core.int> value) => $0.SessionConfig.fromBuffer(value),
         ($0.SessionConfig value) => value.writeToBuffer()));
-    $addMethod($grpc.ServiceMethod<$0.SOCKS5Config, $0.SOCKS5Config>(
-        'CreateOneSOCKS5',
-        createOneSOCKS5_Pre,
+    $addMethod($grpc.ServiceMethod<$2.StringValue, $2.Int64Value>(
+        'GetOneSOCKS5PortByRunId',
+        getOneSOCKS5PortByRunId_Pre,
         false,
         false,
-        ($core.List<$core.int> value) => $0.SOCKS5Config.fromBuffer(value),
-        ($0.SOCKS5Config value) => value.writeToBuffer()));
-    $addMethod($grpc.ServiceMethod<$0.SOCKS5Config, $1.Empty>(
-        'DeleteOneSOCKS5',
-        deleteOneSOCKS5_Pre,
-        false,
-        false,
-        ($core.List<$core.int> value) => $0.SOCKS5Config.fromBuffer(value),
-        ($1.Empty value) => value.writeToBuffer()));
-    $addMethod($grpc.ServiceMethod<$0.SOCKS5Config, $0.SOCKS5Config>(
-        'GetOneSOCKS5',
-        getOneSOCKS5_Pre,
-        false,
-        false,
-        ($core.List<$core.int> value) => $0.SOCKS5Config.fromBuffer(value),
-        ($0.SOCKS5Config value) => value.writeToBuffer()));
+        ($core.List<$core.int> value) => $2.StringValue.fromBuffer(value),
+        ($2.Int64Value value) => value.writeToBuffer()));
     $addMethod($grpc.ServiceMethod<$2.StringValue, $2.Int64Value>(
         'GetOneHttpProxyPortByRunId',
         getOneHttpProxyPortByRunId_Pre,
@@ -253,16 +223,8 @@ abstract class SessionManagerServiceBase extends $grpc.Service {
     return updateSessionNameDescription($call, await $request);
   }
 
-  $async.Future<$0.SOCKS5Config> createOneSOCKS5_Pre($grpc.ServiceCall $call, $async.Future<$0.SOCKS5Config> $request) async {
-    return createOneSOCKS5($call, await $request);
-  }
-
-  $async.Future<$1.Empty> deleteOneSOCKS5_Pre($grpc.ServiceCall $call, $async.Future<$0.SOCKS5Config> $request) async {
-    return deleteOneSOCKS5($call, await $request);
-  }
-
-  $async.Future<$0.SOCKS5Config> getOneSOCKS5_Pre($grpc.ServiceCall $call, $async.Future<$0.SOCKS5Config> $request) async {
-    return getOneSOCKS5($call, await $request);
+  $async.Future<$2.Int64Value> getOneSOCKS5PortByRunId_Pre($grpc.ServiceCall $call, $async.Future<$2.StringValue> $request) async {
+    return getOneSOCKS5PortByRunId($call, await $request);
   }
 
   $async.Future<$2.Int64Value> getOneHttpProxyPortByRunId_Pre($grpc.ServiceCall $call, $async.Future<$2.StringValue> $request) async {
@@ -290,9 +252,7 @@ abstract class SessionManagerServiceBase extends $grpc.Service {
   $async.Future<$0.SessionConfig> getOneSession($grpc.ServiceCall call, $0.SessionConfig request);
   $async.Future<$0.SessionList> getAllSession($grpc.ServiceCall call, $1.Empty request);
   $async.Future<$0.SessionConfig> updateSessionNameDescription($grpc.ServiceCall call, $0.SessionConfig request);
-  $async.Future<$0.SOCKS5Config> createOneSOCKS5($grpc.ServiceCall call, $0.SOCKS5Config request);
-  $async.Future<$1.Empty> deleteOneSOCKS5($grpc.ServiceCall call, $0.SOCKS5Config request);
-  $async.Future<$0.SOCKS5Config> getOneSOCKS5($grpc.ServiceCall call, $0.SOCKS5Config request);
+  $async.Future<$2.Int64Value> getOneSOCKS5PortByRunId($grpc.ServiceCall call, $2.StringValue request);
   $async.Future<$2.Int64Value> getOneHttpProxyPortByRunId($grpc.ServiceCall call, $2.StringValue request);
   $async.Future<$1.Empty> refreshmDNSProxyList($grpc.ServiceCall call, $0.SessionConfig request);
   $async.Future<$1.Empty> createTcpProxyList($grpc.ServiceCall call, $0.PortList request);
