@@ -1,11 +1,1 @@
-//
-//  Generated code. Do not modify.
-//  source: google/protobuf/empty.proto
-//
-// @dart = 2.12
-
-// ignore_for_file: annotate_overrides, camel_case_types, comment_references
-// ignore_for_file: constant_identifier_names, library_prefixes
-// ignore_for_file: non_constant_identifier_names, prefer_final_fields
-// ignore_for_file: unnecessary_import, unnecessary_this, unused_import
-
+// protobuf 6 的标准类型没有单独的 pbenum 文件，保留此文件只为兼容原来的导入路径。

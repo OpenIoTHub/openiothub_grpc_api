@@ -1,13 +1,15 @@
+// This is a generated file - do not edit.
 //
-//  Generated code. Do not modify.
-//  source: proto/mobile/mobile.proto
-//
+// Generated from proto/mobile/mobile.proto.
+
 // @dart = 3.3
 
 // ignore_for_file: annotate_overrides, camel_case_types, comment_references
-// ignore_for_file: constant_identifier_names, library_prefixes
-// ignore_for_file: non_constant_identifier_names, prefer_final_fields
-// ignore_for_file: unnecessary_import, unnecessary_this, unused_import
+// ignore_for_file: constant_identifier_names
+// ignore_for_file: curly_braces_in_flow_control_structures
+// ignore_for_file: deprecated_member_use_from_same_package, library_prefixes
+// ignore_for_file: non_constant_identifier_names, prefer_relative_imports
+// ignore_for_file: unused_import
 
 import 'dart:convert' as $convert;
 import 'dart:core' as $core;
@@ -23,9 +25,10 @@ const OpenIoTHubOperationResponse$json = {
 };
 
 /// Descriptor for `OpenIoTHubOperationResponse`. Decode as a `google.protobuf.DescriptorProto`.
-final $typed_data.Uint8List openIoTHubOperationResponseDescriptor = $convert.base64Decode(
-    'ChtPcGVuSW9USHViT3BlcmF0aW9uUmVzcG9uc2USEgoEQ29kZRgBIAEoBVIEQ29kZRIQCgNNc2'
-    'cYAiABKAlSA01zZw==');
+final $typed_data.Uint8List openIoTHubOperationResponseDescriptor =
+    $convert.base64Decode(
+        'ChtPcGVuSW9USHViT3BlcmF0aW9uUmVzcG9uc2USEgoEQ29kZRgBIAEoBVIEQ29kZRIQCgNNc2'
+        'cYAiABKAlSA01zZw==');
 
 @$core.Deprecated('Use ioTManagerServerAndTokenDescriptor instead')
 const IoTManagerServerAndToken$json = {
@@ -38,9 +41,10 @@ const IoTManagerServerAndToken$json = {
 };
 
 /// Descriptor for `IoTManagerServerAndToken`. Decode as a `google.protobuf.DescriptorProto`.
-final $typed_data.Uint8List ioTManagerServerAndTokenDescriptor = $convert.base64Decode(
-    'ChhJb1RNYW5hZ2VyU2VydmVyQW5kVG9rZW4SEgoESG9zdBgBIAEoCVIESG9zdBISCgRQb3J0GA'
-    'IgASgFUgRQb3J0EhQKBVRva2VuGAMgASgJUgVUb2tlbg==');
+final $typed_data.Uint8List ioTManagerServerAndTokenDescriptor =
+    $convert.base64Decode(
+        'ChhJb1RNYW5hZ2VyU2VydmVyQW5kVG9rZW4SEgoESG9zdBgBIAEoCVIESG9zdBISCgRQb3J0GA'
+        'IgASgFUgRQb3J0EhQKBVRva2VuGAMgASgJUgVUb2tlbg==');
 
 @$core.Deprecated('Use mDNSServiceDescriptor instead')
 const MDNSService$json = {
@@ -81,7 +85,14 @@ final $typed_data.Uint8List deviceDescriptor = $convert.base64Decode(
 const DeviceList$json = {
   '1': 'DeviceList',
   '2': [
-    {'1': 'Devices', '3': 1, '4': 3, '5': 11, '6': '.pb.Device', '10': 'Devices'},
+    {
+      '1': 'Devices',
+      '3': 1,
+      '4': 3,
+      '5': 11,
+      '6': '.pb.Device',
+      '10': 'Devices'
+    },
   ],
 };
 
@@ -98,8 +109,20 @@ const SessionConfig$json = {
     {'1': 'Name', '3': 3, '4': 1, '5': 9, '10': 'Name'},
     {'1': 'Description', '3': 4, '4': 1, '5': 9, '10': 'Description'},
     {'1': 'StatusToClient', '3': 5, '4': 1, '5': 8, '10': 'StatusToClient'},
-    {'1': 'StatusP2PAsClient', '3': 6, '4': 1, '5': 8, '10': 'StatusP2PAsClient'},
-    {'1': 'StatusP2PAsServer', '3': 7, '4': 1, '5': 8, '10': 'StatusP2PAsServer'},
+    {
+      '1': 'StatusP2PAsClient',
+      '3': 6,
+      '4': 1,
+      '5': 8,
+      '10': 'StatusP2PAsClient'
+    },
+    {
+      '1': 'StatusP2PAsServer',
+      '3': 7,
+      '4': 1,
+      '5': 8,
+      '10': 'StatusP2PAsServer'
+    },
   ],
 };
 
@@ -115,7 +138,14 @@ final $typed_data.Uint8List sessionConfigDescriptor = $convert.base64Decode(
 const SessionList$json = {
   '1': 'SessionList',
   '2': [
-    {'1': 'SessionConfigs', '3': 1, '4': 3, '5': 11, '6': '.pb.SessionConfig', '10': 'SessionConfigs'},
+    {
+      '1': 'SessionConfigs',
+      '3': 1,
+      '4': 3,
+      '5': 11,
+      '6': '.pb.SessionConfig',
+      '10': 'SessionConfigs'
+    },
   ],
 };
 
@@ -131,7 +161,14 @@ const PortService$json = {
     {'1': 'Ip', '3': 1, '4': 1, '5': 9, '10': 'Ip'},
     {'1': 'Port', '3': 2, '4': 1, '5': 5, '10': 'Port'},
     {'1': 'IsLocal', '3': 3, '4': 1, '5': 8, '10': 'IsLocal'},
-    {'1': 'Info', '3': 4, '4': 3, '5': 11, '6': '.pb.PortService.InfoEntry', '10': 'Info'},
+    {
+      '1': 'Info',
+      '3': 4,
+      '4': 3,
+      '5': 11,
+      '6': '.pb.PortService.InfoEntry',
+      '10': 'Info'
+    },
   ],
   '3': [PortService_InfoEntry$json],
 };
@@ -166,9 +203,28 @@ const PortConfig$json = {
     {'1': 'BindAllAddr', '3': 7, '4': 1, '5': 8, '10': 'BindAllAddr'},
     {'1': 'Domain', '3': 8, '4': 1, '5': 9, '10': 'Domain'},
     {'1': 'NetworkProtocol', '3': 9, '4': 1, '5': 9, '10': 'NetworkProtocol'},
-    {'1': 'ApplicationProtocol', '3': 10, '4': 1, '5': 9, '10': 'ApplicationProtocol'},
-    {'1': 'RemotePortStatus', '3': 11, '4': 1, '5': 8, '10': 'RemotePortStatus'},
-    {'1': 'MDNSInfo', '3': 12, '4': 1, '5': 11, '6': '.pb.PortService', '10': 'MDNSInfo'},
+    {
+      '1': 'ApplicationProtocol',
+      '3': 10,
+      '4': 1,
+      '5': 9,
+      '10': 'ApplicationProtocol'
+    },
+    {
+      '1': 'RemotePortStatus',
+      '3': 11,
+      '4': 1,
+      '5': 8,
+      '10': 'RemotePortStatus'
+    },
+    {
+      '1': 'MDNSInfo',
+      '3': 12,
+      '4': 1,
+      '5': 11,
+      '6': '.pb.PortService',
+      '10': 'MDNSInfo'
+    },
   ],
 };
 
@@ -187,7 +243,14 @@ final $typed_data.Uint8List portConfigDescriptor = $convert.base64Decode(
 const PortList$json = {
   '1': 'PortList',
   '2': [
-    {'1': 'PortConfigs', '3': 1, '4': 3, '5': 11, '6': '.pb.PortConfig', '10': 'PortConfigs'},
+    {
+      '1': 'PortConfigs',
+      '3': 1,
+      '4': 3,
+      '5': 11,
+      '6': '.pb.PortConfig',
+      '10': 'PortConfigs'
+    },
   ],
 };
 
@@ -218,7 +281,14 @@ final $typed_data.Uint8List sOCKS5ConfigDescriptor = $convert.base64Decode(
 const SOCKS5List$json = {
   '1': 'SOCKS5List',
   '2': [
-    {'1': 'SOCKS5Configs', '3': 1, '4': 3, '5': 11, '6': '.pb.SOCKS5Config', '10': 'SOCKS5Configs'},
+    {
+      '1': 'SOCKS5Configs',
+      '3': 1,
+      '4': 3,
+      '5': 11,
+      '6': '.pb.SOCKS5Config',
+      '10': 'SOCKS5Configs'
+    },
   ],
 };
 
@@ -231,7 +301,14 @@ final $typed_data.Uint8List sOCKS5ListDescriptor = $convert.base64Decode(
 const MDNSServiceList$json = {
   '1': 'MDNSServiceList',
   '2': [
-    {'1': 'MDNSServices', '3': 1, '4': 3, '5': 11, '6': '.pb.MDNSService', '10': 'MDNSServices'},
+    {
+      '1': 'MDNSServices',
+      '3': 1,
+      '4': 3,
+      '5': 11,
+      '6': '.pb.MDNSService',
+      '10': 'MDNSServices'
+    },
   ],
 };
 
@@ -263,4 +340,3 @@ final $typed_data.Uint8List tokenModelDescriptor = $convert.base64Decode(
     'bHNQb3J0GAUgASgFUgdUbHNQb3J0EhoKCEdycGNQb3J0GAYgASgFUghHcnBjUG9ydBIeCgpVRF'
     'BBcGlQb3J0GAcgASgFUgpVRFBBcGlQb3J0Eh4KCktDUEFwaVBvcnQYCCABKAVSCktDUEFwaVBv'
     'cnQSHgoKUGVybWlzc2lvbhgJIAMoCVIKUGVybWlzc2lvbg==');
-

@@ -28,6 +28,8 @@ service UserManager {
     rpc UpdateUserMobile (google.protobuf.StringValue) returns (OperationResponse) {}
     rpc UpdateUserPassword (google.protobuf.StringValue) returns (OperationResponse) {}
     rpc UpdateUserAvatar (UpdateAvatar) returns (OperationResponse) {}
+//    带国家区号更新手机号。老服务器没有这个接口（返回 UNIMPLEMENTED），+86 的号码可退回 UpdateUserMobile
+    rpc UpdateUserMobileWithCountryCode (MobileInfo) returns (OperationResponse) {}
 //    业务相关操作
 //    获取所有配置(网关、设备、配置等)用于APP的初始化
     rpc GetAllConfig (google.protobuf.Empty) returns (google.protobuf.StringValue) {}
@@ -36,8 +38,20 @@ service UserManager {
 }
 
 message LoginInfo{
+//    账号：手机号（不含国家区号）、用户名或邮箱。老服务器只认这一项，所以邮箱登录时也要填上邮箱
     string UserMobile = 1;
     string Password = 2;
+//    手机号的国家/地区区号，只含数字，如 "86"、"1"。老客户端没有这个字段，为空时服务器按 86 处理
+    string CountryCode = 3;
+//    邮箱账号。非空时按邮箱注册/登录，忽略 UserMobile 与 CountryCode
+    string Email = 4;
+}
+
+message MobileInfo{
+//    国家/地区区号，只含数字，如 "86"
+    string CountryCode = 1;
+//    不含区号的手机号
+    string Mobile = 2;
 }
 
 message UpdateAvatar{

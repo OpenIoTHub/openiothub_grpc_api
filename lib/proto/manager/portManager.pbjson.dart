@@ -1,13 +1,15 @@
+// This is a generated file - do not edit.
 //
-//  Generated code. Do not modify.
-//  source: portManager.proto
-//
-// @dart = 2.12
+// Generated from portManager.proto.
+
+// @dart = 3.3
 
 // ignore_for_file: annotate_overrides, camel_case_types, comment_references
-// ignore_for_file: constant_identifier_names, library_prefixes
-// ignore_for_file: non_constant_identifier_names, prefer_final_fields
-// ignore_for_file: unnecessary_import, unnecessary_this, unused_import
+// ignore_for_file: constant_identifier_names
+// ignore_for_file: curly_braces_in_flow_control_structures
+// ignore_for_file: deprecated_member_use_from_same_package, library_prefixes
+// ignore_for_file: non_constant_identifier_names, prefer_relative_imports
+// ignore_for_file: unused_import
 
 import 'dart:convert' as $convert;
 import 'dart:core' as $core;
@@ -17,7 +19,14 @@ import 'dart:typed_data' as $typed_data;
 const PortInfoList$json = {
   '1': 'PortInfoList',
   '2': [
-    {'1': 'PortInfoList', '3': 1, '4': 3, '5': 11, '6': '.pb.PortInfo', '10': 'PortInfoList'},
+    {
+      '1': 'PortInfoList',
+      '3': 1,
+      '4': 3,
+      '5': 11,
+      '6': '.pb.PortInfo',
+      '10': 'PortInfoList'
+    },
   ],
 };
 
@@ -30,7 +39,14 @@ final $typed_data.Uint8List portInfoListDescriptor = $convert.base64Decode(
 const HttpInfoList$json = {
   '1': 'HttpInfoList',
   '2': [
-    {'1': 'HttpInfoList', '3': 1, '4': 3, '5': 11, '6': '.pb.HttpInfo', '10': 'HttpInfoList'},
+    {
+      '1': 'HttpInfoList',
+      '3': 1,
+      '4': 3,
+      '5': 11,
+      '6': '.pb.HttpInfo',
+      '10': 'HttpInfoList'
+    },
   ],
 };
 
@@ -53,7 +69,13 @@ const PortInfo$json = {
     {'1': 'LocalPort', '3': 8, '4': 1, '5': 5, '10': 'LocalPort'},
     {'1': 'BindAllAddr', '3': 9, '4': 1, '5': 8, '10': 'BindAllAddr'},
     {'1': 'NetworkProtocol', '3': 10, '4': 1, '5': 9, '10': 'NetworkProtocol'},
-    {'1': 'ApplicationProtocol', '3': 11, '4': 1, '5': 9, '10': 'ApplicationProtocol'},
+    {
+      '1': 'ApplicationProtocol',
+      '3': 11,
+      '4': 1,
+      '5': 9,
+      '10': 'ApplicationProtocol'
+    },
     {'1': 'HostUUID', '3': 12, '4': 1, '5': 9, '10': 'HostUUID'},
   ],
 };
@@ -81,7 +103,13 @@ const HttpInfo$json = {
     {'1': 'RemoteAddr', '3': 7, '4': 1, '5': 9, '10': 'RemoteAddr'},
     {'1': 'RemotePort', '3': 8, '4': 1, '5': 5, '10': 'RemotePort'},
     {'1': 'NetworkProtocol', '3': 9, '4': 1, '5': 9, '10': 'NetworkProtocol'},
-    {'1': 'ApplicationProtocol', '3': 10, '4': 1, '5': 9, '10': 'ApplicationProtocol'},
+    {
+      '1': 'ApplicationProtocol',
+      '3': 10,
+      '4': 1,
+      '5': 9,
+      '10': 'ApplicationProtocol'
+    },
     {'1': 'GatewayUuid', '3': 11, '4': 1, '5': 9, '10': 'GatewayUuid'},
   ],
 };
@@ -95,4 +123,3 @@ final $typed_data.Uint8List httpInfoDescriptor = $convert.base64Decode(
     'dGVQb3J0EigKD05ldHdvcmtQcm90b2NvbBgJIAEoCVIPTmV0d29ya1Byb3RvY29sEjAKE0FwcG'
     'xpY2F0aW9uUHJvdG9jb2wYCiABKAlSE0FwcGxpY2F0aW9uUHJvdG9jb2wSIAoLR2F0ZXdheVV1'
     'aWQYCyABKAlSC0dhdGV3YXlVdWlk');
-

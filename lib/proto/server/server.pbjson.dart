@@ -1,13 +1,15 @@
+// This is a generated file - do not edit.
 //
-//  Generated code. Do not modify.
-//  source: proto/server/server.proto
-//
+// Generated from proto/server/server.proto.
+
 // @dart = 3.3
 
 // ignore_for_file: annotate_overrides, camel_case_types, comment_references
-// ignore_for_file: constant_identifier_names, library_prefixes
-// ignore_for_file: non_constant_identifier_names, prefer_final_fields
-// ignore_for_file: unnecessary_import, unnecessary_this, unused_import
+// ignore_for_file: constant_identifier_names
+// ignore_for_file: curly_braces_in_flow_control_structures
+// ignore_for_file: deprecated_member_use_from_same_package, library_prefixes
+// ignore_for_file: non_constant_identifier_names, prefer_relative_imports
+// ignore_for_file: unused_import
 
 import 'dart:convert' as $convert;
 import 'dart:core' as $core;
@@ -23,9 +25,10 @@ const ServerGoResponseMessage$json = {
 };
 
 /// Descriptor for `ServerGoResponseMessage`. Decode as a `google.protobuf.DescriptorProto`.
-final $typed_data.Uint8List serverGoResponseMessageDescriptor = $convert.base64Decode(
-    'ChdTZXJ2ZXJHb1Jlc3BvbnNlTWVzc2FnZRISCgRDb2RlGAEgASgJUgRDb2RlEhgKB01lc3NhZ2'
-    'UYAiABKAlSB01lc3NhZ2U=');
+final $typed_data.Uint8List serverGoResponseMessageDescriptor =
+    $convert.base64Decode(
+        'ChdTZXJ2ZXJHb1Jlc3BvbnNlTWVzc2FnZRISCgRDb2RlGAEgASgJUgRDb2RlEhgKB01lc3NhZ2'
+        'UYAiABKAlSB01lc3NhZ2U=');
 
 @$core.Deprecated('Use hTTPConfigDescriptor instead')
 const HTTPConfig$json = {
@@ -56,7 +59,14 @@ final $typed_data.Uint8List hTTPConfigDescriptor = $convert.base64Decode(
 const HTTPList$json = {
   '1': 'HTTPList',
   '2': [
-    {'1': 'HTTPConfigs', '3': 1, '4': 3, '5': 11, '6': '.pb.HTTPConfig', '10': 'HTTPConfigs'},
+    {
+      '1': 'HTTPConfigs',
+      '3': 1,
+      '4': 3,
+      '5': 11,
+      '6': '.pb.HTTPConfig',
+      '10': 'HTTPConfigs'
+    },
   ],
 };
 
@@ -85,11 +95,17 @@ final $typed_data.Uint8List deviceDescriptor = $convert.base64Decode(
 const DeviceList$json = {
   '1': 'DeviceList',
   '2': [
-    {'1': 'Devices', '3': 1, '4': 3, '5': 11, '6': '.pb.Device', '10': 'Devices'},
+    {
+      '1': 'Devices',
+      '3': 1,
+      '4': 3,
+      '5': 11,
+      '6': '.pb.Device',
+      '10': 'Devices'
+    },
   ],
 };
 
 /// Descriptor for `DeviceList`. Decode as a `google.protobuf.DescriptorProto`.
 final $typed_data.Uint8List deviceListDescriptor = $convert.base64Decode(
     'CgpEZXZpY2VMaXN0EiQKB0RldmljZXMYASADKAsyCi5wYi5EZXZpY2VSB0RldmljZXM=');
-

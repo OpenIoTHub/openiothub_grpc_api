@@ -1,3 +1,10 @@
+## [1.3.0]
+
+* LoginInfo 增加 CountryCode（手机号国家区号）与 Email（邮箱注册登录），UserInfo 增加 CountryCode
+* 新增 UpdateUserMobileWithCountryCode 接口
+* 升级到 protobuf 6 / grpc 5（Dart）、grpc-go 1.85，用 protoc_plugin 25 重新生成代码；
+  google/protobuf 下的标准类型改为转导出 package:protobuf 的同名类型，原导入路径不变
+
 ## [1.2.4]
 
 * remove some func

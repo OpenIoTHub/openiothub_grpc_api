@@ -1,13 +1,15 @@
+// This is a generated file - do not edit.
 //
-//  Generated code. Do not modify.
-//  source: common.proto
-//
-// @dart = 2.12
+// Generated from common.proto.
+
+// @dart = 3.3
 
 // ignore_for_file: annotate_overrides, camel_case_types, comment_references
-// ignore_for_file: constant_identifier_names, library_prefixes
-// ignore_for_file: non_constant_identifier_names, prefer_final_fields
-// ignore_for_file: unnecessary_import, unnecessary_this, unused_import
+// ignore_for_file: constant_identifier_names
+// ignore_for_file: curly_braces_in_flow_control_structures
+// ignore_for_file: deprecated_member_use_from_same_package, library_prefixes
+// ignore_for_file: non_constant_identifier_names, prefer_relative_imports
+// ignore_for_file: unused_import
 
 import 'dart:convert' as $convert;
 import 'dart:core' as $core;
@@ -36,6 +38,7 @@ const UserInfo$json = {
     {'1': 'Email', '3': 3, '4': 1, '5': 9, '10': 'Email'},
     {'1': 'Mobile', '3': 4, '4': 1, '5': 9, '10': 'Mobile'},
     {'1': 'Avatar', '3': 5, '4': 1, '5': 9, '10': 'Avatar'},
+    {'1': 'CountryCode', '3': 6, '4': 1, '5': 9, '10': 'CountryCode'},
   ],
 };
 
@@ -43,7 +46,7 @@ const UserInfo$json = {
 final $typed_data.Uint8List userInfoDescriptor = $convert.base64Decode(
     'CghVc2VySW5mbxISCgRVdWlkGAEgASgJUgRVdWlkEhIKBE5hbWUYAiABKAlSBE5hbWUSFAoFRW'
     '1haWwYAyABKAlSBUVtYWlsEhYKBk1vYmlsZRgEIAEoCVIGTW9iaWxlEhYKBkF2YXRhchgFIAEo'
-    'CVIGQXZhdGFy');
+    'CVIGQXZhdGFyEiAKC0NvdW50cnlDb2RlGAYgASgJUgtDb3VudHJ5Q29kZQ==');
 
 @$core.Deprecated('Use wechatUserInfoDescriptor instead')
 const WechatUserInfo$json = {
@@ -69,7 +72,14 @@ final $typed_data.Uint8List wechatUserInfoDescriptor = $convert.base64Decode(
 const UserInfoList$json = {
   '1': 'UserInfoList',
   '2': [
-    {'1': 'UserInfoList', '3': 1, '4': 3, '5': 11, '6': '.pb.UserInfo', '10': 'UserInfoList'},
+    {
+      '1': 'UserInfoList',
+      '3': 1,
+      '4': 3,
+      '5': 11,
+      '6': '.pb.UserInfo',
+      '10': 'UserInfoList'
+    },
   ],
 };
 
@@ -77,4 +87,3 @@ const UserInfoList$json = {
 final $typed_data.Uint8List userInfoListDescriptor = $convert.base64Decode(
     'CgxVc2VySW5mb0xpc3QSMAoMVXNlckluZm9MaXN0GAEgAygLMgwucGIuVXNlckluZm9SDFVzZX'
     'JJbmZvTGlzdA==');
-

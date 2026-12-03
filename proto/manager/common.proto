@@ -15,6 +15,8 @@ message UserInfo{
     string Email = 3;
     string Mobile = 4;
     string Avatar = 5;
+//    Mobile 的国家/地区区号，只含数字。老服务器不返回，为空时按 86 处理
+    string CountryCode = 6;
 }
 
 message WechatUserInfo{

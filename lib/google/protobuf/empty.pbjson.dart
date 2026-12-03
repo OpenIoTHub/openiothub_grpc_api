@@ -1,24 +1,3 @@
-//
-//  Generated code. Do not modify.
-//  source: google/protobuf/empty.proto
-//
-// @dart = 2.12
-
-// ignore_for_file: annotate_overrides, camel_case_types, comment_references
-// ignore_for_file: constant_identifier_names, library_prefixes
-// ignore_for_file: non_constant_identifier_names, prefer_final_fields
-// ignore_for_file: unnecessary_import, unnecessary_this, unused_import
-
-import 'dart:convert' as $convert;
-import 'dart:core' as $core;
-import 'dart:typed_data' as $typed_data;
-
-@$core.Deprecated('Use emptyDescriptor instead')
-const Empty$json = {
-  '1': 'Empty',
-};
-
-/// Descriptor for `Empty`. Decode as a `google.protobuf.DescriptorProto`.
-final $typed_data.Uint8List emptyDescriptor = $convert.base64Decode(
-    'CgVFbXB0eQ==');
-
+// 标准类型改由 package:protobuf 提供（protoc_plugin 25 生成的代码直接引用它），
+// 这里转导出以保留原来的导入路径。
+export 'package:protobuf/well_known_types/google/protobuf/empty.pbjson.dart';
