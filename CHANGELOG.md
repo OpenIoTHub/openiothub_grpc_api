@@ -1,3 +1,10 @@
+## [1.4.0]
+
+* 网关分享：GatewayManager 新增 AddGatewayShare、UpdateGatewayShare、DelGatewayShare、GetAllGatewayShare、
+  TransferGateway，以及消息 GatewayShareInfo、GatewayShareInfoList、GatewayTransferInfo
+* GatewayInfo 增加 Role（当前账号在这个网关上的角色）、OwnerName、OwnerAccount、ShareCount
+* 老服务器没有这些接口（返回 UNIMPLEMENTED），新增的字段是零值；老客户端不受影响
+
 ## [1.3.0]
 
 * LoginInfo 增加 CountryCode（手机号国家区号）与 Email（邮箱注册登录），UserInfo 增加 CountryCode

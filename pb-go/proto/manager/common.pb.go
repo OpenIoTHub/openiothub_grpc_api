@@ -74,12 +74,13 @@ func (x *OperationResponse) GetMsg() string {
 }
 
 type UserInfo struct {
-	state  protoimpl.MessageState `protogen:"open.v1"`
-	Uuid   string                 `protobuf:"bytes,1,opt,name=Uuid,proto3" json:"Uuid,omitempty"`
-	Name   string                 `protobuf:"bytes,2,opt,name=Name,proto3" json:"Name,omitempty"`
-	Email  string                 `protobuf:"bytes,3,opt,name=Email,proto3" json:"Email,omitempty"`
-	Mobile string                 `protobuf:"bytes,4,opt,name=Mobile,proto3" json:"Mobile,omitempty"`
-	Avatar string                 `protobuf:"bytes,5,opt,name=Avatar,proto3" json:"Avatar,omitempty"`
+	state protoimpl.MessageState `protogen:"open.v1"`
+	//    账号 ID。分享网关给只用微信登录的账号（没有手机号和邮箱）时用它指明对方。老服务器不返回
+	Uuid   string `protobuf:"bytes,1,opt,name=Uuid,proto3" json:"Uuid,omitempty"`
+	Name   string `protobuf:"bytes,2,opt,name=Name,proto3" json:"Name,omitempty"`
+	Email  string `protobuf:"bytes,3,opt,name=Email,proto3" json:"Email,omitempty"`
+	Mobile string `protobuf:"bytes,4,opt,name=Mobile,proto3" json:"Mobile,omitempty"`
+	Avatar string `protobuf:"bytes,5,opt,name=Avatar,proto3" json:"Avatar,omitempty"`
 	//    Mobile 的国家/地区区号，只含数字。老服务器不返回，为空时按 86 处理
 	CountryCode   string `protobuf:"bytes,6,opt,name=CountryCode,proto3" json:"CountryCode,omitempty"`
 	unknownFields protoimpl.UnknownFields

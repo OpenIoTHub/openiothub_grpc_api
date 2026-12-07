@@ -145,6 +145,7 @@ class UserInfo extends $pb.GeneratedMessage {
       $pb.GeneratedMessage.$_defaultFor<UserInfo>(UserInfo.$_createMessage);
   static UserInfo? _defaultInstance;
 
+  /// 账号 ID。分享网关给只用微信登录的账号（没有手机号和邮箱）时用它指明对方。老服务器不返回
   @$pb.TagNumber(1)
   $core.String get uuid => $_getSZ(0);
   @$pb.TagNumber(1)

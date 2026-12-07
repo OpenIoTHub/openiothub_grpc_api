@@ -30,9 +30,18 @@ type GatewayInfo struct {
 	Name        string                 `protobuf:"bytes,3,opt,name=Name,proto3" json:"Name,omitempty"`
 	Description string                 `protobuf:"bytes,4,opt,name=Description,proto3" json:"Description,omitempty"`
 	//在线状态
-	Status        bool   `protobuf:"varint,5,opt,name=Status,proto3" json:"Status,omitempty"`
+	Status bool `protobuf:"varint,5,opt,name=Status,proto3" json:"Status,omitempty"`
+	//    网关侧的令牌，只给管理员
 	GatewayJwt    string `protobuf:"bytes,6,opt,name=GatewayJwt,proto3" json:"GatewayJwt,omitempty"`
 	OpenIoTHubJwt string `protobuf:"bytes,7,opt,name=OpenIoTHubJwt,proto3" json:"OpenIoTHubJwt,omitempty"`
+	//    以下 1.4.0 新增，老服务器不返回（零值）
+	//    当前账号在这个网关上的角色：1 使用，2 配置，3 管理员。老服务器不返回（0），按管理员处理
+	Role int32 `protobuf:"varint,8,opt,name=Role,proto3" json:"Role,omitempty"`
+	//    别人分享来的网关：管理员的名字与脱敏的账号（如 138****8000、a***@example.com）
+	OwnerName    string `protobuf:"bytes,9,opt,name=OwnerName,proto3" json:"OwnerName,omitempty"`
+	OwnerAccount string `protobuf:"bytes,10,opt,name=OwnerAccount,proto3" json:"OwnerAccount,omitempty"`
+	//    自己是管理员的网关：已经分享给了几个账号
+	ShareCount    int32 `protobuf:"varint,11,opt,name=ShareCount,proto3" json:"ShareCount,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -116,6 +125,34 @@ func (x *GatewayInfo) GetOpenIoTHubJwt() string {
 	return ""
 }
 
+func (x *GatewayInfo) GetRole() int32 {
+	if x != nil {
+		return x.Role
+	}
+	return 0
+}
+
+func (x *GatewayInfo) GetOwnerName() string {
+	if x != nil {
+		return x.OwnerName
+	}
+	return ""
+}
+
+func (x *GatewayInfo) GetOwnerAccount() string {
+	if x != nil {
+		return x.OwnerAccount
+	}
+	return ""
+}
+
+func (x *GatewayInfo) GetShareCount() int32 {
+	if x != nil {
+		return x.ShareCount
+	}
+	return 0
+}
+
 type GatewayInfoList struct {
 	state           protoimpl.MessageState `protogen:"open.v1"`
 	GatewayInfoList []*GatewayInfo         `protobuf:"bytes,1,rep,name=GatewayInfoList,proto3" json:"GatewayInfoList,omitempty"`
@@ -160,11 +197,258 @@ func (x *GatewayInfoList) GetGatewayInfoList() []*GatewayInfo {
 	return nil
 }
 
+// 网关的一条分享：分享给了谁、给了什么权限
+type GatewayShareInfo struct {
+	state       protoimpl.MessageState `protogen:"open.v1"`
+	GatewayUuid string                 `protobuf:"bytes,1,opt,name=GatewayUuid,proto3" json:"GatewayUuid,omitempty"`
+	//    对方的账号 ID（UserInfo.Uuid）。修改、撤销时用它指明是哪一条；添加时也可以直接填它
+	UserUuid string `protobuf:"bytes,2,opt,name=UserUuid,proto3" json:"UserUuid,omitempty"`
+	//    添加时不知道账号 ID 就填对方的登录账号：手机号或邮箱；手机号另填国家区号（只含数字，空按 86）
+	Account     string `protobuf:"bytes,3,opt,name=Account,proto3" json:"Account,omitempty"`
+	CountryCode string `protobuf:"bytes,4,opt,name=CountryCode,proto3" json:"CountryCode,omitempty"`
+	//    权限：1 使用，2 配置。0 按 1 处理
+	Permission int32 `protobuf:"varint,5,opt,name=Permission,proto3" json:"Permission,omitempty"`
+	//    备注，只有管理员看得到（比如"家里的平板"）
+	Remark string `protobuf:"bytes,6,opt,name=Remark,proto3" json:"Remark,omitempty"`
+	//    以下由服务器在查询时填写
+	UserName   string `protobuf:"bytes,7,opt,name=UserName,proto3" json:"UserName,omitempty"`
+	UserAvatar string `protobuf:"bytes,8,opt,name=UserAvatar,proto3" json:"UserAvatar,omitempty"`
+	//    脱敏的登录账号；只用微信登录的账号为空
+	UserAccount string `protobuf:"bytes,9,opt,name=UserAccount,proto3" json:"UserAccount,omitempty"`
+	//    分享的时间（Unix 秒）；没有记录时为 0
+	CreatedAt     int64 `protobuf:"varint,10,opt,name=CreatedAt,proto3" json:"CreatedAt,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *GatewayShareInfo) Reset() {
+	*x = GatewayShareInfo{}
+	mi := &file_gatewayManager_proto_msgTypes[2]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *GatewayShareInfo) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*GatewayShareInfo) ProtoMessage() {}
+
+func (x *GatewayShareInfo) ProtoReflect() protoreflect.Message {
+	mi := &file_gatewayManager_proto_msgTypes[2]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use GatewayShareInfo.ProtoReflect.Descriptor instead.
+func (*GatewayShareInfo) Descriptor() ([]byte, []int) {
+	return file_gatewayManager_proto_rawDescGZIP(), []int{2}
+}
+
+func (x *GatewayShareInfo) GetGatewayUuid() string {
+	if x != nil {
+		return x.GatewayUuid
+	}
+	return ""
+}
+
+func (x *GatewayShareInfo) GetUserUuid() string {
+	if x != nil {
+		return x.UserUuid
+	}
+	return ""
+}
+
+func (x *GatewayShareInfo) GetAccount() string {
+	if x != nil {
+		return x.Account
+	}
+	return ""
+}
+
+func (x *GatewayShareInfo) GetCountryCode() string {
+	if x != nil {
+		return x.CountryCode
+	}
+	return ""
+}
+
+func (x *GatewayShareInfo) GetPermission() int32 {
+	if x != nil {
+		return x.Permission
+	}
+	return 0
+}
+
+func (x *GatewayShareInfo) GetRemark() string {
+	if x != nil {
+		return x.Remark
+	}
+	return ""
+}
+
+func (x *GatewayShareInfo) GetUserName() string {
+	if x != nil {
+		return x.UserName
+	}
+	return ""
+}
+
+func (x *GatewayShareInfo) GetUserAvatar() string {
+	if x != nil {
+		return x.UserAvatar
+	}
+	return ""
+}
+
+func (x *GatewayShareInfo) GetUserAccount() string {
+	if x != nil {
+		return x.UserAccount
+	}
+	return ""
+}
+
+func (x *GatewayShareInfo) GetCreatedAt() int64 {
+	if x != nil {
+		return x.CreatedAt
+	}
+	return 0
+}
+
+type GatewayShareInfoList struct {
+	state                protoimpl.MessageState `protogen:"open.v1"`
+	GatewayShareInfoList []*GatewayShareInfo    `protobuf:"bytes,1,rep,name=GatewayShareInfoList,proto3" json:"GatewayShareInfoList,omitempty"`
+	unknownFields        protoimpl.UnknownFields
+	sizeCache            protoimpl.SizeCache
+}
+
+func (x *GatewayShareInfoList) Reset() {
+	*x = GatewayShareInfoList{}
+	mi := &file_gatewayManager_proto_msgTypes[3]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *GatewayShareInfoList) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*GatewayShareInfoList) ProtoMessage() {}
+
+func (x *GatewayShareInfoList) ProtoReflect() protoreflect.Message {
+	mi := &file_gatewayManager_proto_msgTypes[3]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use GatewayShareInfoList.ProtoReflect.Descriptor instead.
+func (*GatewayShareInfoList) Descriptor() ([]byte, []int) {
+	return file_gatewayManager_proto_rawDescGZIP(), []int{3}
+}
+
+func (x *GatewayShareInfoList) GetGatewayShareInfoList() []*GatewayShareInfo {
+	if x != nil {
+		return x.GatewayShareInfoList
+	}
+	return nil
+}
+
+// 把网关的管理员转移给另一个账号
+type GatewayTransferInfo struct {
+	state       protoimpl.MessageState `protogen:"open.v1"`
+	GatewayUuid string                 `protobuf:"bytes,1,opt,name=GatewayUuid,proto3" json:"GatewayUuid,omitempty"`
+	//    接收的账号，写法同 GatewayShareInfo：账号 ID，或登录账号（手机号另填国家区号）
+	UserUuid    string `protobuf:"bytes,2,opt,name=UserUuid,proto3" json:"UserUuid,omitempty"`
+	Account     string `protobuf:"bytes,3,opt,name=Account,proto3" json:"Account,omitempty"`
+	CountryCode string `protobuf:"bytes,4,opt,name=CountryCode,proto3" json:"CountryCode,omitempty"`
+	//    转移后原管理员保留的权限：0 不保留（网关从原管理员的列表里消失），1 使用，2 配置
+	KeepPermission int32 `protobuf:"varint,5,opt,name=KeepPermission,proto3" json:"KeepPermission,omitempty"`
+	unknownFields  protoimpl.UnknownFields
+	sizeCache      protoimpl.SizeCache
+}
+
+func (x *GatewayTransferInfo) Reset() {
+	*x = GatewayTransferInfo{}
+	mi := &file_gatewayManager_proto_msgTypes[4]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *GatewayTransferInfo) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*GatewayTransferInfo) ProtoMessage() {}
+
+func (x *GatewayTransferInfo) ProtoReflect() protoreflect.Message {
+	mi := &file_gatewayManager_proto_msgTypes[4]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use GatewayTransferInfo.ProtoReflect.Descriptor instead.
+func (*GatewayTransferInfo) Descriptor() ([]byte, []int) {
+	return file_gatewayManager_proto_rawDescGZIP(), []int{4}
+}
+
+func (x *GatewayTransferInfo) GetGatewayUuid() string {
+	if x != nil {
+		return x.GatewayUuid
+	}
+	return ""
+}
+
+func (x *GatewayTransferInfo) GetUserUuid() string {
+	if x != nil {
+		return x.UserUuid
+	}
+	return ""
+}
+
+func (x *GatewayTransferInfo) GetAccount() string {
+	if x != nil {
+		return x.Account
+	}
+	return ""
+}
+
+func (x *GatewayTransferInfo) GetCountryCode() string {
+	if x != nil {
+		return x.CountryCode
+	}
+	return ""
+}
+
+func (x *GatewayTransferInfo) GetKeepPermission() int32 {
+	if x != nil {
+		return x.KeepPermission
+	}
+	return 0
+}
+
 var File_gatewayManager_proto protoreflect.FileDescriptor
 
 const file_gatewayManager_proto_rawDesc = "" +
 	"\n" +
-	"\x14gatewayManager.proto\x12\x02pb\x1a\x1bgoogle/protobuf/empty.proto\x1a\x1egoogle/protobuf/wrappers.proto\x1a\fcommon.proto\"\xe3\x01\n" +
+	"\x14gatewayManager.proto\x12\x02pb\x1a\x1bgoogle/protobuf/empty.proto\x1a\x1egoogle/protobuf/wrappers.proto\x1a\fcommon.proto\"\xd9\x02\n" +
 	"\vGatewayInfo\x12 \n" +
 	"\vGatewayUuid\x18\x01 \x01(\tR\vGatewayUuid\x12\x1e\n" +
 	"\n" +
@@ -176,9 +460,40 @@ const file_gatewayManager_proto_rawDesc = "" +
 	"\n" +
 	"GatewayJwt\x18\x06 \x01(\tR\n" +
 	"GatewayJwt\x12$\n" +
-	"\rOpenIoTHubJwt\x18\a \x01(\tR\rOpenIoTHubJwt\"L\n" +
+	"\rOpenIoTHubJwt\x18\a \x01(\tR\rOpenIoTHubJwt\x12\x12\n" +
+	"\x04Role\x18\b \x01(\x05R\x04Role\x12\x1c\n" +
+	"\tOwnerName\x18\t \x01(\tR\tOwnerName\x12\"\n" +
+	"\fOwnerAccount\x18\n" +
+	" \x01(\tR\fOwnerAccount\x12\x1e\n" +
+	"\n" +
+	"ShareCount\x18\v \x01(\x05R\n" +
+	"ShareCount\"L\n" +
 	"\x0fGatewayInfoList\x129\n" +
-	"\x0fGatewayInfoList\x18\x01 \x03(\v2\x0f.pb.GatewayInfoR\x0fGatewayInfoList2\xde\x05\n" +
+	"\x0fGatewayInfoList\x18\x01 \x03(\v2\x0f.pb.GatewayInfoR\x0fGatewayInfoList\"\xc0\x02\n" +
+	"\x10GatewayShareInfo\x12 \n" +
+	"\vGatewayUuid\x18\x01 \x01(\tR\vGatewayUuid\x12\x1a\n" +
+	"\bUserUuid\x18\x02 \x01(\tR\bUserUuid\x12\x18\n" +
+	"\aAccount\x18\x03 \x01(\tR\aAccount\x12 \n" +
+	"\vCountryCode\x18\x04 \x01(\tR\vCountryCode\x12\x1e\n" +
+	"\n" +
+	"Permission\x18\x05 \x01(\x05R\n" +
+	"Permission\x12\x16\n" +
+	"\x06Remark\x18\x06 \x01(\tR\x06Remark\x12\x1a\n" +
+	"\bUserName\x18\a \x01(\tR\bUserName\x12\x1e\n" +
+	"\n" +
+	"UserAvatar\x18\b \x01(\tR\n" +
+	"UserAvatar\x12 \n" +
+	"\vUserAccount\x18\t \x01(\tR\vUserAccount\x12\x1c\n" +
+	"\tCreatedAt\x18\n" +
+	" \x01(\x03R\tCreatedAt\"`\n" +
+	"\x14GatewayShareInfoList\x12H\n" +
+	"\x14GatewayShareInfoList\x18\x01 \x03(\v2\x14.pb.GatewayShareInfoR\x14GatewayShareInfoList\"\xb7\x01\n" +
+	"\x13GatewayTransferInfo\x12 \n" +
+	"\vGatewayUuid\x18\x01 \x01(\tR\vGatewayUuid\x12\x1a\n" +
+	"\bUserUuid\x18\x02 \x01(\tR\bUserUuid\x12\x18\n" +
+	"\aAccount\x18\x03 \x01(\tR\aAccount\x12 \n" +
+	"\vCountryCode\x18\x04 \x01(\tR\vCountryCode\x12&\n" +
+	"\x0eKeepPermission\x18\x05 \x01(\x05R\x0eKeepPermission2\xbc\b\n" +
 	"\x0eGatewayManager\x126\n" +
 	"\n" +
 	"AddGateway\x12\x0f.pb.GatewayInfo\x1a\x15.pb.OperationResponse\"\x00\x126\n" +
@@ -191,7 +506,12 @@ const file_gatewayManager_proto_rawDesc = "" +
 	"#GenerateOneGatewayWithDefaultServer\x12\x16.google.protobuf.Empty\x1a\x0f.pb.GatewayInfo\"\x00\x12S\n" +
 	" GenerateOneGatewayWithServerUuid\x12\x1c.google.protobuf.StringValue\x1a\x0f.pb.GatewayInfo\"\x00\x12Z\n" +
 	"\x1aGetGatewayJwtByGatewayUuid\x12\x1c.google.protobuf.StringValue\x1a\x1c.google.protobuf.StringValue\"\x00\x12]\n" +
-	"\x1dGetOpenIoTHubJwtByGatewayUuid\x12\x1c.google.protobuf.StringValue\x1a\x1c.google.protobuf.StringValue\"\x00B\x06Z\x04.;pbb\x06proto3"
+	"\x1dGetOpenIoTHubJwtByGatewayUuid\x12\x1c.google.protobuf.StringValue\x1a\x1c.google.protobuf.StringValue\"\x00\x12@\n" +
+	"\x0fAddGatewayShare\x12\x14.pb.GatewayShareInfo\x1a\x15.pb.OperationResponse\"\x00\x12C\n" +
+	"\x12UpdateGatewayShare\x12\x14.pb.GatewayShareInfo\x1a\x15.pb.OperationResponse\"\x00\x12@\n" +
+	"\x0fDelGatewayShare\x12\x14.pb.GatewayShareInfo\x1a\x15.pb.OperationResponse\"\x00\x12N\n" +
+	"\x12GetAllGatewayShare\x12\x1c.google.protobuf.StringValue\x1a\x18.pb.GatewayShareInfoList\"\x00\x12C\n" +
+	"\x0fTransferGateway\x12\x17.pb.GatewayTransferInfo\x1a\x15.pb.OperationResponse\"\x00B\x06Z\x04.;pbb\x06proto3"
 
 var (
 	file_gatewayManager_proto_rawDescOnce sync.Once
@@ -205,41 +525,55 @@ func file_gatewayManager_proto_rawDescGZIP() []byte {
 	return file_gatewayManager_proto_rawDescData
 }
 
-var file_gatewayManager_proto_msgTypes = make([]protoimpl.MessageInfo, 2)
+var file_gatewayManager_proto_msgTypes = make([]protoimpl.MessageInfo, 5)
 var file_gatewayManager_proto_goTypes = []any{
 	(*GatewayInfo)(nil),            // 0: pb.GatewayInfo
 	(*GatewayInfoList)(nil),        // 1: pb.GatewayInfoList
-	(*emptypb.Empty)(nil),          // 2: google.protobuf.Empty
-	(*wrapperspb.StringValue)(nil), // 3: google.protobuf.StringValue
-	(*OperationResponse)(nil),      // 4: pb.OperationResponse
+	(*GatewayShareInfo)(nil),       // 2: pb.GatewayShareInfo
+	(*GatewayShareInfoList)(nil),   // 3: pb.GatewayShareInfoList
+	(*GatewayTransferInfo)(nil),    // 4: pb.GatewayTransferInfo
+	(*emptypb.Empty)(nil),          // 5: google.protobuf.Empty
+	(*wrapperspb.StringValue)(nil), // 6: google.protobuf.StringValue
+	(*OperationResponse)(nil),      // 7: pb.OperationResponse
 }
 var file_gatewayManager_proto_depIdxs = []int32{
 	0,  // 0: pb.GatewayInfoList.GatewayInfoList:type_name -> pb.GatewayInfo
-	0,  // 1: pb.GatewayManager.AddGateway:input_type -> pb.GatewayInfo
-	0,  // 2: pb.GatewayManager.DelGateway:input_type -> pb.GatewayInfo
-	0,  // 3: pb.GatewayManager.UpdateGateway:input_type -> pb.GatewayInfo
-	0,  // 4: pb.GatewayManager.QueryGateway:input_type -> pb.GatewayInfo
-	2,  // 5: pb.GatewayManager.GetAllGateway:input_type -> google.protobuf.Empty
-	0,  // 6: pb.GatewayManager.UpdateGatewayNameAndDescription:input_type -> pb.GatewayInfo
-	2,  // 7: pb.GatewayManager.GenerateOneGatewayWithDefaultServer:input_type -> google.protobuf.Empty
-	3,  // 8: pb.GatewayManager.GenerateOneGatewayWithServerUuid:input_type -> google.protobuf.StringValue
-	3,  // 9: pb.GatewayManager.GetGatewayJwtByGatewayUuid:input_type -> google.protobuf.StringValue
-	3,  // 10: pb.GatewayManager.GetOpenIoTHubJwtByGatewayUuid:input_type -> google.protobuf.StringValue
-	4,  // 11: pb.GatewayManager.AddGateway:output_type -> pb.OperationResponse
-	4,  // 12: pb.GatewayManager.DelGateway:output_type -> pb.OperationResponse
-	4,  // 13: pb.GatewayManager.UpdateGateway:output_type -> pb.OperationResponse
-	0,  // 14: pb.GatewayManager.QueryGateway:output_type -> pb.GatewayInfo
-	1,  // 15: pb.GatewayManager.GetAllGateway:output_type -> pb.GatewayInfoList
-	4,  // 16: pb.GatewayManager.UpdateGatewayNameAndDescription:output_type -> pb.OperationResponse
-	0,  // 17: pb.GatewayManager.GenerateOneGatewayWithDefaultServer:output_type -> pb.GatewayInfo
-	0,  // 18: pb.GatewayManager.GenerateOneGatewayWithServerUuid:output_type -> pb.GatewayInfo
-	3,  // 19: pb.GatewayManager.GetGatewayJwtByGatewayUuid:output_type -> google.protobuf.StringValue
-	3,  // 20: pb.GatewayManager.GetOpenIoTHubJwtByGatewayUuid:output_type -> google.protobuf.StringValue
-	11, // [11:21] is the sub-list for method output_type
-	1,  // [1:11] is the sub-list for method input_type
-	1,  // [1:1] is the sub-list for extension type_name
-	1,  // [1:1] is the sub-list for extension extendee
-	0,  // [0:1] is the sub-list for field type_name
+	2,  // 1: pb.GatewayShareInfoList.GatewayShareInfoList:type_name -> pb.GatewayShareInfo
+	0,  // 2: pb.GatewayManager.AddGateway:input_type -> pb.GatewayInfo
+	0,  // 3: pb.GatewayManager.DelGateway:input_type -> pb.GatewayInfo
+	0,  // 4: pb.GatewayManager.UpdateGateway:input_type -> pb.GatewayInfo
+	0,  // 5: pb.GatewayManager.QueryGateway:input_type -> pb.GatewayInfo
+	5,  // 6: pb.GatewayManager.GetAllGateway:input_type -> google.protobuf.Empty
+	0,  // 7: pb.GatewayManager.UpdateGatewayNameAndDescription:input_type -> pb.GatewayInfo
+	5,  // 8: pb.GatewayManager.GenerateOneGatewayWithDefaultServer:input_type -> google.protobuf.Empty
+	6,  // 9: pb.GatewayManager.GenerateOneGatewayWithServerUuid:input_type -> google.protobuf.StringValue
+	6,  // 10: pb.GatewayManager.GetGatewayJwtByGatewayUuid:input_type -> google.protobuf.StringValue
+	6,  // 11: pb.GatewayManager.GetOpenIoTHubJwtByGatewayUuid:input_type -> google.protobuf.StringValue
+	2,  // 12: pb.GatewayManager.AddGatewayShare:input_type -> pb.GatewayShareInfo
+	2,  // 13: pb.GatewayManager.UpdateGatewayShare:input_type -> pb.GatewayShareInfo
+	2,  // 14: pb.GatewayManager.DelGatewayShare:input_type -> pb.GatewayShareInfo
+	6,  // 15: pb.GatewayManager.GetAllGatewayShare:input_type -> google.protobuf.StringValue
+	4,  // 16: pb.GatewayManager.TransferGateway:input_type -> pb.GatewayTransferInfo
+	7,  // 17: pb.GatewayManager.AddGateway:output_type -> pb.OperationResponse
+	7,  // 18: pb.GatewayManager.DelGateway:output_type -> pb.OperationResponse
+	7,  // 19: pb.GatewayManager.UpdateGateway:output_type -> pb.OperationResponse
+	0,  // 20: pb.GatewayManager.QueryGateway:output_type -> pb.GatewayInfo
+	1,  // 21: pb.GatewayManager.GetAllGateway:output_type -> pb.GatewayInfoList
+	7,  // 22: pb.GatewayManager.UpdateGatewayNameAndDescription:output_type -> pb.OperationResponse
+	0,  // 23: pb.GatewayManager.GenerateOneGatewayWithDefaultServer:output_type -> pb.GatewayInfo
+	0,  // 24: pb.GatewayManager.GenerateOneGatewayWithServerUuid:output_type -> pb.GatewayInfo
+	6,  // 25: pb.GatewayManager.GetGatewayJwtByGatewayUuid:output_type -> google.protobuf.StringValue
+	6,  // 26: pb.GatewayManager.GetOpenIoTHubJwtByGatewayUuid:output_type -> google.protobuf.StringValue
+	7,  // 27: pb.GatewayManager.AddGatewayShare:output_type -> pb.OperationResponse
+	7,  // 28: pb.GatewayManager.UpdateGatewayShare:output_type -> pb.OperationResponse
+	7,  // 29: pb.GatewayManager.DelGatewayShare:output_type -> pb.OperationResponse
+	3,  // 30: pb.GatewayManager.GetAllGatewayShare:output_type -> pb.GatewayShareInfoList
+	7,  // 31: pb.GatewayManager.TransferGateway:output_type -> pb.OperationResponse
+	17, // [17:32] is the sub-list for method output_type
+	2,  // [2:17] is the sub-list for method input_type
+	2,  // [2:2] is the sub-list for extension type_name
+	2,  // [2:2] is the sub-list for extension extendee
+	0,  // [0:2] is the sub-list for field type_name
 }
 
 func init() { file_gatewayManager_proto_init() }
@@ -254,7 +588,7 @@ func file_gatewayManager_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_gatewayManager_proto_rawDesc), len(file_gatewayManager_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   2,
+			NumMessages:   5,
 			NumExtensions: 0,
 			NumServices:   1,
 		},

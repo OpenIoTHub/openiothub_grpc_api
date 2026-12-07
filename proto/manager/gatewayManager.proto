@@ -22,6 +22,24 @@ service GatewayManager {
 
     rpc GetGatewayJwtByGatewayUuid (google.protobuf.StringValue) returns (google.protobuf.StringValue) {}
     rpc GetOpenIoTHubJwtByGatewayUuid (google.protobuf.StringValue) returns (google.protobuf.StringValue) {}
+
+    //    网关的分享（1.4.0 新增）。老服务器没有这些接口（返回 UNIMPLEMENTED），客户端据此隐藏分享的入口。
+    //    一个网关只有一个管理员（添加它的账号），管理员可以把它分享给多个账号，并决定每个账号的权限：
+    //    使用（连接网关，查看并使用它下面的主机与端口）或配置（另外可以增删改主机与端口）。
+    //    改名、删除网关、取网关侧的令牌、管理分享、转移管理员始终只有管理员能做。
+    //    OperationResponse.Code：0 成功，1 其它失败（原因在 Msg），2 不是这个网关的管理员，3 没有这个网关，
+    //    4 没有找到对方的账号，5 这个账号对应多个用户（改用账号 ID），6 对方就是管理员，7 已经分享给对方，
+    //    8 没有这条分享，9 权限的取值不对
+    //    把网关分享给一个账号（只有管理员）
+    rpc AddGatewayShare (GatewayShareInfo) returns (OperationResponse) {}
+    //    修改一条分享的权限与备注（只有管理员）
+    rpc UpdateGatewayShare (GatewayShareInfo) returns (OperationResponse) {}
+    //    撤销一条分享（管理员）；被分享的人不填 UserUuid 调用是退出这个分享
+    rpc DelGatewayShare (GatewayShareInfo) returns (OperationResponse) {}
+    //    一个网关的全部分享，参数是网关的 UUID（只有管理员）
+    rpc GetAllGatewayShare (google.protobuf.StringValue) returns (GatewayShareInfoList) {}
+    //    把网关的管理员转移给另一个账号（只有管理员）。网关下的主机与端口跟着网关走
+    rpc TransferGateway (GatewayTransferInfo) returns (OperationResponse) {}
 }
 
 message GatewayInfo{
@@ -31,10 +49,55 @@ message GatewayInfo{
     string Description = 4;
     //在线状态
     bool Status  = 5;
+    //    网关侧的令牌，只给管理员
     string GatewayJwt = 6;
     string OpenIoTHubJwt = 7;
+    //    以下 1.4.0 新增，老服务器不返回（零值）
+    //    当前账号在这个网关上的角色：1 使用，2 配置，3 管理员。老服务器不返回（0），按管理员处理
+    int32 Role = 8;
+    //    别人分享来的网关：管理员的名字与脱敏的账号（如 138****8000、a***@example.com）
+    string OwnerName = 9;
+    string OwnerAccount = 10;
+    //    自己是管理员的网关：已经分享给了几个账号
+    int32 ShareCount = 11;
 }
 
 message GatewayInfoList{
     repeated GatewayInfo GatewayInfoList = 1;
+}
+
+//网关的一条分享：分享给了谁、给了什么权限
+message GatewayShareInfo{
+    string GatewayUuid = 1;
+    //    对方的账号 ID（UserInfo.Uuid）。修改、撤销时用它指明是哪一条；添加时也可以直接填它
+    string UserUuid = 2;
+    //    添加时不知道账号 ID 就填对方的登录账号：手机号或邮箱；手机号另填国家区号（只含数字，空按 86）
+    string Account = 3;
+    string CountryCode = 4;
+    //    权限：1 使用，2 配置。0 按 1 处理
+    int32 Permission = 5;
+    //    备注，只有管理员看得到（比如"家里的平板"）
+    string Remark = 6;
+    //    以下由服务器在查询时填写
+    string UserName = 7;
+    string UserAvatar = 8;
+    //    脱敏的登录账号；只用微信登录的账号为空
+    string UserAccount = 9;
+    //    分享的时间（Unix 秒）；没有记录时为 0
+    int64 CreatedAt = 10;
+}
+
+message GatewayShareInfoList{
+    repeated GatewayShareInfo GatewayShareInfoList = 1;
+}
+
+//把网关的管理员转移给另一个账号
+message GatewayTransferInfo{
+    string GatewayUuid = 1;
+    //    接收的账号，写法同 GatewayShareInfo：账号 ID，或登录账号（手机号另填国家区号）
+    string UserUuid = 2;
+    string Account = 3;
+    string CountryCode = 4;
+    //    转移后原管理员保留的权限：0 不保留（网关从原管理员的列表里消失），1 使用，2 配置
+    int32 KeepPermission = 5;
 }

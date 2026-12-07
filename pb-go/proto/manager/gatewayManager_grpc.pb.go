@@ -31,6 +31,11 @@ const (
 	GatewayManager_GenerateOneGatewayWithServerUuid_FullMethodName    = "/pb.GatewayManager/GenerateOneGatewayWithServerUuid"
 	GatewayManager_GetGatewayJwtByGatewayUuid_FullMethodName          = "/pb.GatewayManager/GetGatewayJwtByGatewayUuid"
 	GatewayManager_GetOpenIoTHubJwtByGatewayUuid_FullMethodName       = "/pb.GatewayManager/GetOpenIoTHubJwtByGatewayUuid"
+	GatewayManager_AddGatewayShare_FullMethodName                     = "/pb.GatewayManager/AddGatewayShare"
+	GatewayManager_UpdateGatewayShare_FullMethodName                  = "/pb.GatewayManager/UpdateGatewayShare"
+	GatewayManager_DelGatewayShare_FullMethodName                     = "/pb.GatewayManager/DelGatewayShare"
+	GatewayManager_GetAllGatewayShare_FullMethodName                  = "/pb.GatewayManager/GetAllGatewayShare"
+	GatewayManager_TransferGateway_FullMethodName                     = "/pb.GatewayManager/TransferGateway"
 )
 
 // GatewayManagerClient is the client API for GatewayManager service.
@@ -50,6 +55,23 @@ type GatewayManagerClient interface {
 	GenerateOneGatewayWithServerUuid(ctx context.Context, in *wrapperspb.StringValue, opts ...grpc.CallOption) (*GatewayInfo, error)
 	GetGatewayJwtByGatewayUuid(ctx context.Context, in *wrapperspb.StringValue, opts ...grpc.CallOption) (*wrapperspb.StringValue, error)
 	GetOpenIoTHubJwtByGatewayUuid(ctx context.Context, in *wrapperspb.StringValue, opts ...grpc.CallOption) (*wrapperspb.StringValue, error)
+	//    网关的分享（1.4.0 新增）。老服务器没有这些接口（返回 UNIMPLEMENTED），客户端据此隐藏分享的入口。
+	//    一个网关只有一个管理员（添加它的账号），管理员可以把它分享给多个账号，并决定每个账号的权限：
+	//    使用（连接网关，查看并使用它下面的主机与端口）或配置（另外可以增删改主机与端口）。
+	//    改名、删除网关、取网关侧的令牌、管理分享、转移管理员始终只有管理员能做。
+	//    OperationResponse.Code：0 成功，1 其它失败（原因在 Msg），2 不是这个网关的管理员，3 没有这个网关，
+	//    4 没有找到对方的账号，5 这个账号对应多个用户（改用账号 ID），6 对方就是管理员，7 已经分享给对方，
+	//    8 没有这条分享，9 权限的取值不对
+	//    把网关分享给一个账号（只有管理员）
+	AddGatewayShare(ctx context.Context, in *GatewayShareInfo, opts ...grpc.CallOption) (*OperationResponse, error)
+	//    修改一条分享的权限与备注（只有管理员）
+	UpdateGatewayShare(ctx context.Context, in *GatewayShareInfo, opts ...grpc.CallOption) (*OperationResponse, error)
+	//    撤销一条分享（管理员）；被分享的人不填 UserUuid 调用是退出这个分享
+	DelGatewayShare(ctx context.Context, in *GatewayShareInfo, opts ...grpc.CallOption) (*OperationResponse, error)
+	//    一个网关的全部分享，参数是网关的 UUID（只有管理员）
+	GetAllGatewayShare(ctx context.Context, in *wrapperspb.StringValue, opts ...grpc.CallOption) (*GatewayShareInfoList, error)
+	//    把网关的管理员转移给另一个账号（只有管理员）。网关下的主机与端口跟着网关走
+	TransferGateway(ctx context.Context, in *GatewayTransferInfo, opts ...grpc.CallOption) (*OperationResponse, error)
 }
 
 type gatewayManagerClient struct {
@@ -160,6 +182,56 @@ func (c *gatewayManagerClient) GetOpenIoTHubJwtByGatewayUuid(ctx context.Context
 	return out, nil
 }
 
+func (c *gatewayManagerClient) AddGatewayShare(ctx context.Context, in *GatewayShareInfo, opts ...grpc.CallOption) (*OperationResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(OperationResponse)
+	err := c.cc.Invoke(ctx, GatewayManager_AddGatewayShare_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *gatewayManagerClient) UpdateGatewayShare(ctx context.Context, in *GatewayShareInfo, opts ...grpc.CallOption) (*OperationResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(OperationResponse)
+	err := c.cc.Invoke(ctx, GatewayManager_UpdateGatewayShare_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *gatewayManagerClient) DelGatewayShare(ctx context.Context, in *GatewayShareInfo, opts ...grpc.CallOption) (*OperationResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(OperationResponse)
+	err := c.cc.Invoke(ctx, GatewayManager_DelGatewayShare_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *gatewayManagerClient) GetAllGatewayShare(ctx context.Context, in *wrapperspb.StringValue, opts ...grpc.CallOption) (*GatewayShareInfoList, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(GatewayShareInfoList)
+	err := c.cc.Invoke(ctx, GatewayManager_GetAllGatewayShare_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *gatewayManagerClient) TransferGateway(ctx context.Context, in *GatewayTransferInfo, opts ...grpc.CallOption) (*OperationResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(OperationResponse)
+	err := c.cc.Invoke(ctx, GatewayManager_TransferGateway_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 // GatewayManagerServer is the server API for GatewayManager service.
 // All implementations must embed UnimplementedGatewayManagerServer
 // for forward compatibility.
@@ -177,6 +249,23 @@ type GatewayManagerServer interface {
 	GenerateOneGatewayWithServerUuid(context.Context, *wrapperspb.StringValue) (*GatewayInfo, error)
 	GetGatewayJwtByGatewayUuid(context.Context, *wrapperspb.StringValue) (*wrapperspb.StringValue, error)
 	GetOpenIoTHubJwtByGatewayUuid(context.Context, *wrapperspb.StringValue) (*wrapperspb.StringValue, error)
+	//    网关的分享（1.4.0 新增）。老服务器没有这些接口（返回 UNIMPLEMENTED），客户端据此隐藏分享的入口。
+	//    一个网关只有一个管理员（添加它的账号），管理员可以把它分享给多个账号，并决定每个账号的权限：
+	//    使用（连接网关，查看并使用它下面的主机与端口）或配置（另外可以增删改主机与端口）。
+	//    改名、删除网关、取网关侧的令牌、管理分享、转移管理员始终只有管理员能做。
+	//    OperationResponse.Code：0 成功，1 其它失败（原因在 Msg），2 不是这个网关的管理员，3 没有这个网关，
+	//    4 没有找到对方的账号，5 这个账号对应多个用户（改用账号 ID），6 对方就是管理员，7 已经分享给对方，
+	//    8 没有这条分享，9 权限的取值不对
+	//    把网关分享给一个账号（只有管理员）
+	AddGatewayShare(context.Context, *GatewayShareInfo) (*OperationResponse, error)
+	//    修改一条分享的权限与备注（只有管理员）
+	UpdateGatewayShare(context.Context, *GatewayShareInfo) (*OperationResponse, error)
+	//    撤销一条分享（管理员）；被分享的人不填 UserUuid 调用是退出这个分享
+	DelGatewayShare(context.Context, *GatewayShareInfo) (*OperationResponse, error)
+	//    一个网关的全部分享，参数是网关的 UUID（只有管理员）
+	GetAllGatewayShare(context.Context, *wrapperspb.StringValue) (*GatewayShareInfoList, error)
+	//    把网关的管理员转移给另一个账号（只有管理员）。网关下的主机与端口跟着网关走
+	TransferGateway(context.Context, *GatewayTransferInfo) (*OperationResponse, error)
 	mustEmbedUnimplementedGatewayManagerServer()
 }
 
@@ -216,6 +305,21 @@ func (UnimplementedGatewayManagerServer) GetGatewayJwtByGatewayUuid(context.Cont
 }
 func (UnimplementedGatewayManagerServer) GetOpenIoTHubJwtByGatewayUuid(context.Context, *wrapperspb.StringValue) (*wrapperspb.StringValue, error) {
 	return nil, status.Error(codes.Unimplemented, "method GetOpenIoTHubJwtByGatewayUuid not implemented")
+}
+func (UnimplementedGatewayManagerServer) AddGatewayShare(context.Context, *GatewayShareInfo) (*OperationResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method AddGatewayShare not implemented")
+}
+func (UnimplementedGatewayManagerServer) UpdateGatewayShare(context.Context, *GatewayShareInfo) (*OperationResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method UpdateGatewayShare not implemented")
+}
+func (UnimplementedGatewayManagerServer) DelGatewayShare(context.Context, *GatewayShareInfo) (*OperationResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method DelGatewayShare not implemented")
+}
+func (UnimplementedGatewayManagerServer) GetAllGatewayShare(context.Context, *wrapperspb.StringValue) (*GatewayShareInfoList, error) {
+	return nil, status.Error(codes.Unimplemented, "method GetAllGatewayShare not implemented")
+}
+func (UnimplementedGatewayManagerServer) TransferGateway(context.Context, *GatewayTransferInfo) (*OperationResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method TransferGateway not implemented")
 }
 func (UnimplementedGatewayManagerServer) mustEmbedUnimplementedGatewayManagerServer() {}
 func (UnimplementedGatewayManagerServer) testEmbeddedByValue()                        {}
@@ -418,6 +522,96 @@ func _GatewayManager_GetOpenIoTHubJwtByGatewayUuid_Handler(srv interface{}, ctx 
 	return interceptor(ctx, in, info, handler)
 }
 
+func _GatewayManager_AddGatewayShare_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(GatewayShareInfo)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(GatewayManagerServer).AddGatewayShare(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: GatewayManager_AddGatewayShare_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(GatewayManagerServer).AddGatewayShare(ctx, req.(*GatewayShareInfo))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _GatewayManager_UpdateGatewayShare_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(GatewayShareInfo)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(GatewayManagerServer).UpdateGatewayShare(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: GatewayManager_UpdateGatewayShare_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(GatewayManagerServer).UpdateGatewayShare(ctx, req.(*GatewayShareInfo))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _GatewayManager_DelGatewayShare_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(GatewayShareInfo)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(GatewayManagerServer).DelGatewayShare(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: GatewayManager_DelGatewayShare_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(GatewayManagerServer).DelGatewayShare(ctx, req.(*GatewayShareInfo))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _GatewayManager_GetAllGatewayShare_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(wrapperspb.StringValue)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(GatewayManagerServer).GetAllGatewayShare(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: GatewayManager_GetAllGatewayShare_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(GatewayManagerServer).GetAllGatewayShare(ctx, req.(*wrapperspb.StringValue))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _GatewayManager_TransferGateway_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(GatewayTransferInfo)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(GatewayManagerServer).TransferGateway(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: GatewayManager_TransferGateway_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(GatewayManagerServer).TransferGateway(ctx, req.(*GatewayTransferInfo))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 // GatewayManager_ServiceDesc is the grpc.ServiceDesc for GatewayManager service.
 // It's only intended for direct use with grpc.RegisterService,
 // and not to be introspected or modified (even as a copy)
@@ -464,6 +658,26 @@ var GatewayManager_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "GetOpenIoTHubJwtByGatewayUuid",
 			Handler:    _GatewayManager_GetOpenIoTHubJwtByGatewayUuid_Handler,
+		},
+		{
+			MethodName: "AddGatewayShare",
+			Handler:    _GatewayManager_AddGatewayShare_Handler,
+		},
+		{
+			MethodName: "UpdateGatewayShare",
+			Handler:    _GatewayManager_UpdateGatewayShare_Handler,
+		},
+		{
+			MethodName: "DelGatewayShare",
+			Handler:    _GatewayManager_DelGatewayShare_Handler,
+		},
+		{
+			MethodName: "GetAllGatewayShare",
+			Handler:    _GatewayManager_GetAllGatewayShare_Handler,
+		},
+		{
+			MethodName: "TransferGateway",
+			Handler:    _GatewayManager_TransferGateway_Handler,
 		},
 	},
 	Streams:  []grpc.StreamDesc{},
