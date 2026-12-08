@@ -12,6 +12,8 @@ service ConfigManager {
     //    普通配置一次性操作多个
     rpc GetUserConfigByKey (google.protobuf.StringValue) returns (google.protobuf.StringValue) {}
     rpc GetAllUserConfig (google.protobuf.Empty) returns (UserConfigMap) {}
+    //    以这个前缀开头的全部键（区分大小写，空串等于全部）；旧后端回 UNIMPLEMENTED
+    rpc GetUserConfigByPrefix (google.protobuf.StringValue) returns (UserConfigMap) {}
     //    创建或者更新
     rpc SetUserConfigByKey (UserConfigMap) returns (OperationResponse) {}
     //    删除

@@ -21,11 +21,12 @@ import (
 const _ = grpc.SupportPackageIsVersion9
 
 const (
-	ConfigManager_GetUserConfigByKey_FullMethodName = "/pb.ConfigManager/GetUserConfigByKey"
-	ConfigManager_GetAllUserConfig_FullMethodName   = "/pb.ConfigManager/GetAllUserConfig"
-	ConfigManager_SetUserConfigByKey_FullMethodName = "/pb.ConfigManager/SetUserConfigByKey"
-	ConfigManager_DelAllUserConfig_FullMethodName   = "/pb.ConfigManager/DelAllUserConfig"
-	ConfigManager_DelUserConfigByKey_FullMethodName = "/pb.ConfigManager/DelUserConfigByKey"
+	ConfigManager_GetUserConfigByKey_FullMethodName    = "/pb.ConfigManager/GetUserConfigByKey"
+	ConfigManager_GetAllUserConfig_FullMethodName      = "/pb.ConfigManager/GetAllUserConfig"
+	ConfigManager_GetUserConfigByPrefix_FullMethodName = "/pb.ConfigManager/GetUserConfigByPrefix"
+	ConfigManager_SetUserConfigByKey_FullMethodName    = "/pb.ConfigManager/SetUserConfigByKey"
+	ConfigManager_DelAllUserConfig_FullMethodName      = "/pb.ConfigManager/DelAllUserConfig"
+	ConfigManager_DelUserConfigByKey_FullMethodName    = "/pb.ConfigManager/DelUserConfigByKey"
 )
 
 // ConfigManagerClient is the client API for ConfigManager service.
@@ -38,6 +39,8 @@ type ConfigManagerClient interface {
 	//    普通配置一次性操作多个
 	GetUserConfigByKey(ctx context.Context, in *wrapperspb.StringValue, opts ...grpc.CallOption) (*wrapperspb.StringValue, error)
 	GetAllUserConfig(ctx context.Context, in *emptypb.Empty, opts ...grpc.CallOption) (*UserConfigMap, error)
+	//    以这个前缀开头的全部键（区分大小写，空串等于全部）；旧后端回 UNIMPLEMENTED
+	GetUserConfigByPrefix(ctx context.Context, in *wrapperspb.StringValue, opts ...grpc.CallOption) (*UserConfigMap, error)
 	//    创建或者更新
 	SetUserConfigByKey(ctx context.Context, in *UserConfigMap, opts ...grpc.CallOption) (*OperationResponse, error)
 	//    删除
@@ -67,6 +70,16 @@ func (c *configManagerClient) GetAllUserConfig(ctx context.Context, in *emptypb.
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(UserConfigMap)
 	err := c.cc.Invoke(ctx, ConfigManager_GetAllUserConfig_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *configManagerClient) GetUserConfigByPrefix(ctx context.Context, in *wrapperspb.StringValue, opts ...grpc.CallOption) (*UserConfigMap, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(UserConfigMap)
+	err := c.cc.Invoke(ctx, ConfigManager_GetUserConfigByPrefix_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}
@@ -113,6 +126,8 @@ type ConfigManagerServer interface {
 	//    普通配置一次性操作多个
 	GetUserConfigByKey(context.Context, *wrapperspb.StringValue) (*wrapperspb.StringValue, error)
 	GetAllUserConfig(context.Context, *emptypb.Empty) (*UserConfigMap, error)
+	//    以这个前缀开头的全部键（区分大小写，空串等于全部）；旧后端回 UNIMPLEMENTED
+	GetUserConfigByPrefix(context.Context, *wrapperspb.StringValue) (*UserConfigMap, error)
 	//    创建或者更新
 	SetUserConfigByKey(context.Context, *UserConfigMap) (*OperationResponse, error)
 	//    删除
@@ -133,6 +148,9 @@ func (UnimplementedConfigManagerServer) GetUserConfigByKey(context.Context, *wra
 }
 func (UnimplementedConfigManagerServer) GetAllUserConfig(context.Context, *emptypb.Empty) (*UserConfigMap, error) {
 	return nil, status.Error(codes.Unimplemented, "method GetAllUserConfig not implemented")
+}
+func (UnimplementedConfigManagerServer) GetUserConfigByPrefix(context.Context, *wrapperspb.StringValue) (*UserConfigMap, error) {
+	return nil, status.Error(codes.Unimplemented, "method GetUserConfigByPrefix not implemented")
 }
 func (UnimplementedConfigManagerServer) SetUserConfigByKey(context.Context, *UserConfigMap) (*OperationResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method SetUserConfigByKey not implemented")
@@ -196,6 +214,24 @@ func _ConfigManager_GetAllUserConfig_Handler(srv interface{}, ctx context.Contex
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
 		return srv.(ConfigManagerServer).GetAllUserConfig(ctx, req.(*emptypb.Empty))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _ConfigManager_GetUserConfigByPrefix_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(wrapperspb.StringValue)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(ConfigManagerServer).GetUserConfigByPrefix(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: ConfigManager_GetUserConfigByPrefix_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(ConfigManagerServer).GetUserConfigByPrefix(ctx, req.(*wrapperspb.StringValue))
 	}
 	return interceptor(ctx, in, info, handler)
 }
@@ -268,6 +304,10 @@ var ConfigManager_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "GetAllUserConfig",
 			Handler:    _ConfigManager_GetAllUserConfig_Handler,
+		},
+		{
+			MethodName: "GetUserConfigByPrefix",
+			Handler:    _ConfigManager_GetUserConfigByPrefix_Handler,
 		},
 		{
 			MethodName: "SetUserConfigByKey",

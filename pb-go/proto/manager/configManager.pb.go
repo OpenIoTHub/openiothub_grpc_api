@@ -76,10 +76,11 @@ const file_configManager_proto_rawDesc = "" +
 	"\x06config\x18\x01 \x03(\v2\x1d.pb.UserConfigMap.ConfigEntryR\x06config\x1a9\n" +
 	"\vConfigEntry\x12\x10\n" +
 	"\x03key\x18\x01 \x01(\tR\x03key\x12\x14\n" +
-	"\x05value\x18\x02 \x01(\tR\x05value:\x028\x012\xf3\x02\n" +
+	"\x05value\x18\x02 \x01(\tR\x05value:\x028\x012\xbf\x03\n" +
 	"\rConfigManager\x12R\n" +
 	"\x12GetUserConfigByKey\x12\x1c.google.protobuf.StringValue\x1a\x1c.google.protobuf.StringValue\"\x00\x12?\n" +
-	"\x10GetAllUserConfig\x12\x16.google.protobuf.Empty\x1a\x11.pb.UserConfigMap\"\x00\x12@\n" +
+	"\x10GetAllUserConfig\x12\x16.google.protobuf.Empty\x1a\x11.pb.UserConfigMap\"\x00\x12J\n" +
+	"\x15GetUserConfigByPrefix\x12\x1c.google.protobuf.StringValue\x1a\x11.pb.UserConfigMap\"\x00\x12@\n" +
 	"\x12SetUserConfigByKey\x12\x11.pb.UserConfigMap\x1a\x15.pb.OperationResponse\"\x00\x12>\n" +
 	"\x10DelAllUserConfig\x12\x11.pb.UserConfigMap\x1a\x15.pb.OperationResponse\"\x00\x12K\n" +
 	"\x12DelUserConfigByKey\x12\x1c.google.protobuf.StringValue\x1a\x15.pb.OperationResponse\"\x00B\x06Z\x04.;pbb\x06proto3"
@@ -108,16 +109,18 @@ var file_configManager_proto_depIdxs = []int32{
 	1, // 0: pb.UserConfigMap.config:type_name -> pb.UserConfigMap.ConfigEntry
 	2, // 1: pb.ConfigManager.GetUserConfigByKey:input_type -> google.protobuf.StringValue
 	3, // 2: pb.ConfigManager.GetAllUserConfig:input_type -> google.protobuf.Empty
-	0, // 3: pb.ConfigManager.SetUserConfigByKey:input_type -> pb.UserConfigMap
-	0, // 4: pb.ConfigManager.DelAllUserConfig:input_type -> pb.UserConfigMap
-	2, // 5: pb.ConfigManager.DelUserConfigByKey:input_type -> google.protobuf.StringValue
-	2, // 6: pb.ConfigManager.GetUserConfigByKey:output_type -> google.protobuf.StringValue
-	0, // 7: pb.ConfigManager.GetAllUserConfig:output_type -> pb.UserConfigMap
-	4, // 8: pb.ConfigManager.SetUserConfigByKey:output_type -> pb.OperationResponse
-	4, // 9: pb.ConfigManager.DelAllUserConfig:output_type -> pb.OperationResponse
-	4, // 10: pb.ConfigManager.DelUserConfigByKey:output_type -> pb.OperationResponse
-	6, // [6:11] is the sub-list for method output_type
-	1, // [1:6] is the sub-list for method input_type
+	2, // 3: pb.ConfigManager.GetUserConfigByPrefix:input_type -> google.protobuf.StringValue
+	0, // 4: pb.ConfigManager.SetUserConfigByKey:input_type -> pb.UserConfigMap
+	0, // 5: pb.ConfigManager.DelAllUserConfig:input_type -> pb.UserConfigMap
+	2, // 6: pb.ConfigManager.DelUserConfigByKey:input_type -> google.protobuf.StringValue
+	2, // 7: pb.ConfigManager.GetUserConfigByKey:output_type -> google.protobuf.StringValue
+	0, // 8: pb.ConfigManager.GetAllUserConfig:output_type -> pb.UserConfigMap
+	0, // 9: pb.ConfigManager.GetUserConfigByPrefix:output_type -> pb.UserConfigMap
+	4, // 10: pb.ConfigManager.SetUserConfigByKey:output_type -> pb.OperationResponse
+	4, // 11: pb.ConfigManager.DelAllUserConfig:output_type -> pb.OperationResponse
+	4, // 12: pb.ConfigManager.DelUserConfigByKey:output_type -> pb.OperationResponse
+	7, // [7:13] is the sub-list for method output_type
+	1, // [1:7] is the sub-list for method input_type
 	1, // [1:1] is the sub-list for extension type_name
 	1, // [1:1] is the sub-list for extension extendee
 	0, // [0:1] is the sub-list for field type_name
