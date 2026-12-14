@@ -1,5 +1,8 @@
 # grpc-api
-OpenIoTHub‘s Grpc API
+
+[简体中文](README.zh-CN.md)
+
+OpenIoTHub's gRPC API
 
 ```
 https://grpc.io/docs/languages/go/quickstart/
@@ -16,12 +19,12 @@ go install google.golang.org/grpc/cmd/protoc-gen-go-grpc@latest
 dart pub global activate protoc_plugin
 ```
 ```shell
-编译谷歌通用消息到dart，golang不用自己编译直接引用：
+Compile Google well-known messages to Dart. Go imports them directly and does not need a local compile:
 protoc --dart_out=grpc:lib google/protobuf/empty.proto google/protobuf/wrappers.proto
 ```
 ```shell
-使用谷歌已经写好的常见消息，google.protobuf.Int32Value，google.protobuf.Empty：
+Well-known messages Google already provides: google.protobuf.Int32Value, google.protobuf.Empty:
 https://www.jianshu.com/p/65ae77e4c517?utm_campaign=maleskine
-引用谷歌proto:
+Import the Google protos:
 https://github.com/google/protobuf.dart/issues/483
 ```
